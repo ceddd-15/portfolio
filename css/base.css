@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BASE STYLES — Resets, Scrollbars, Layout Containers & Responsive Rules
+   BASE STYLES — Resets, Scrollbars, Layout Containers & Utilities
    ========================================================================== */
 
 *,
@@ -35,12 +35,13 @@ body {
   position: relative;
 }
 
-body.modal-open {
+body.modal-open,
+body.preloader-active {
   overflow: hidden;
 }
 
 ::selection {
-  background-color: rgba(168, 85, 247, 0.34);
+  background-color: rgba(168, 85, 247, 0.38);
   color: var(--chrome-white);
 }
 
@@ -57,8 +58,18 @@ button {
   cursor: pointer;
 }
 
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
 button:focus-visible,
 a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid var(--violet-lavender);
   outline-offset: 2px;
@@ -79,7 +90,23 @@ img {
   display: block;
 }
 
-/* Custom Lighter Purple Scrollbars */
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Custom Purple-Chrome Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -98,7 +125,7 @@ img {
   background: rgba(243, 232, 255, 0.68);
 }
 
-/* Full-Viewport Procedural Liquid Chrome Canvas & Readability Veil */
+/* Full-Viewport Procedural Liquid Chrome Background Canvas */
 #liquid-bg-canvas {
   position: fixed;
   inset: 0;
@@ -107,6 +134,7 @@ img {
   z-index: 0;
   pointer-events: none;
   display: block;
+  opacity: 0.56;
 }
 
 .ambient-readability-veil {
@@ -115,21 +143,21 @@ img {
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(115% 85% at 24% 36%, rgba(27, 15, 51, 0.34) 0%, rgba(36, 20, 68, 0.14) 54%, rgba(24, 12, 46, 0.42) 100%),
-    linear-gradient(180deg, rgba(29, 16, 56, 0.12) 0%, rgba(27, 15, 51, 0.22) 50%, rgba(22, 11, 44, 0.44) 100%);
+    radial-gradient(120% 90% at 24% 34%, rgba(18, 6, 36, 0.42) 0%, rgba(25, 10, 48, 0.35) 56%, rgba(14, 4, 28, 0.72) 100%),
+    linear-gradient(180deg, rgba(18, 6, 36, 0.25) 0%, rgba(18, 6, 36, 0.48) 100%);
 }
 
 #cursor-ambient-glow {
   position: fixed;
   top: 0;
   left: 0;
-  width: 34rem;
-  height: 34rem;
+  width: 30rem;
+  height: 30rem;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(243, 232, 255, 0.15) 0%,
-    rgba(192, 132, 252, 0.08) 40%,
+    rgba(243, 232, 255, 0.14) 0%,
+    rgba(192, 132, 252, 0.08) 42%,
     transparent 70%
   );
   pointer-events: none;
@@ -156,95 +184,34 @@ img {
   max-width: 100%;
 }
 
-.site-main,
-.site-footer {
-  overflow-x: clip;
-}
-
-/* Layout Containers */
 .container {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-left: max(var(--gutter-x), env(safe-area-inset-left));
-  padding-right: max(var(--gutter-x), env(safe-area-inset-right));
+  padding-inline: var(--gutter-x);
 }
 
-.section-block {
-  padding-block: var(--section-pad-y);
-  border-top: 1px solid var(--border-hairline);
-  scroll-margin-top: 5.5rem;
-  overflow-x: clip;
+/* Smooth Collapse Accordion Utility */
+.smooth-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.36s var(--ease-expo);
 }
 
-/* Subtle Translucent Light-Purple Glass Sheet for Crisp Legibility Over Liquid Silk */
-.section-glass-surface {
-  position: relative;
+.smooth-collapse.open {
+  grid-template-rows: 1fr;
+}
+
+.smooth-collapse-inner {
   overflow: hidden;
-  background: linear-gradient(
-    165deg,
-    rgba(50, 28, 94, 0.76) 0%,
-    rgba(35, 19, 68, 0.72) 55%,
-    rgba(28, 15, 54, 0.78) 100%
-  );
-  border: 1px solid var(--border-specular);
-  border-radius: var(--radius-xl);
-  padding: clamp(1.5rem, 3.6vw, 2.75rem);
-  box-shadow: var(--shadow-glass);
+  min-height: 0;
 }
 
-/* Typography Helpers */
-.font-display {
-  font-family: var(--font-display);
-}
-
-.font-mono {
-  font-family: var(--font-mono);
-}
-
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--violet-chrome);
-}
-
-.section-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.85rem, 3.6vw, 2.5rem);
-  letter-spacing: -0.025em;
-  line-height: 1.12;
-  color: var(--ink-primary);
-}
-
-.section-subtitle {
-  font-size: 0.925rem;
-  color: var(--ink-secondary);
-  max-width: 38rem;
-  line-height: 1.65;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.hidden {
-  display: none !important;
-}
-
-@media (max-width: 640px) {
-  .section-glass-surface {
-    padding: 1.25rem;
-    border-radius: var(--radius-lg);
-  }
+/* Metallic Chrome Text Utility */
+.chrome-metallic-text {
+  background: var(--chrome-metallic-grad);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

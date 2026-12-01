@@ -1,12 +1,12 @@
 /**
  * Main ES Module Entry Point
- * Initializes procedural liquid-chrome silk background, data-driven UI rendering,
- * interactive physics/observers, and modal/preview controllers.
+ * Initializes idea.mp4 preloader, procedural liquid purple-chrome background,
+ * data-driven UI rendering, interactive mechanics, and modal/preview controllers.
  */
 
 import { initLiquidBackground } from './liquid-bg.js';
 import { renderAll } from './render.js';
-import { initInteractions } from './interactions.js';
+import { initPreloader, initInteractions } from './interactions.js';
 import {
   initModals,
   openInspectModal,
@@ -15,6 +15,7 @@ import {
 } from './modals.js';
 
 function bootstrapPortfolio() {
+  initPreloader();
   initLiquidBackground('liquid-bg-canvas');
   renderAll();
   initModals();

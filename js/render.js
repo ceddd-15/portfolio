@@ -26,7 +26,7 @@ const CHEVRON_ICON_SVG = `
 export function renderHeroMetrics() {
   const heroCount = document.getElementById('hero-project-count');
   if (heroCount) {
-    heroCount.textContent = String(PROJECTS_DATA.length);
+    heroCount.textContent = `${PROJECTS_DATA.length} PROJECTS`;
   }
 }
 

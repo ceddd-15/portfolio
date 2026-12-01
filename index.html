@@ -3,98 +3,110 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Josh Cedrick Corpuz | Portfolio</title>
+  <title>Josh Cedrick Corpuz | Purple Chrome Portfolio</title>
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='45%25' stop-color='%23e9d5ff'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='%231b0f33' stroke='url(%23g)' stroke-width='4'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='22' fill='%23ffffff'%3EJC%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='45%25' stop-color='%23e9d5ff'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='%23120624' stroke='url(%23g)' stroke-width='4'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='22' fill='%23ffffff'%3EJC%3C/text%3E%3C/svg%3E"
   />
   <meta
     name="description"
-    content="Developer portfolio of Josh Cedrick M. Corpuz (ceddd-15), Bachelor of Computer Science student at CIIT College of Innovation and Integrated Technology."
+    content="Portfolio of Josh Cedrick M. Corpuz (ceddd-15) — BS Computer Science student at CIIT, full-stack web & application developer, C++ systems builder, and hardware prototyper."
   />
-  <meta name="theme-color" content="#1b0f33" />
+  <meta name="theme-color" content="#120624" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ceddd-15.github.io/portfolio/" />
   <meta property="og:title" content="Josh Cedrick Corpuz | Portfolio" />
   <meta
     property="og:description"
-    content="Developer portfolio of Josh Cedrick M. Corpuz (ceddd-15) — full-stack builds, C++ ports, mobile apps, and hardware prototypes."
-  />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Josh Cedrick Corpuz | Portfolio" />
-  <meta
-    name="twitter:description"
-    content="Developer portfolio of Josh Cedrick M. Corpuz (ceddd-15) — full-stack builds, C++ ports, mobile apps, and hardware prototypes."
+    content="Purple-chrome editorial portfolio of Josh Cedrick M. Corpuz (ceddd-15) — full-stack builds, C++ ports, mobile apps, and hardware prototypes."
   />
 
-  <!-- Typography: Space Grotesk, Inter & JetBrains Mono -->
+  <!-- Typography: Archivo (Condensed Editorial Display), Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
 
-  <!-- Modular Zero-Bundler Stylesheets -->
+  <!-- Modular Stylesheets -->
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/modals.css" />
   <link rel="stylesheet" href="css/print.css" media="print" />
 </head>
-<body>
-  <a href="#top" class="skip-to-content">Skip to main content</a>
-  <!-- Full-Viewport Procedural Liquid Obsidian & Violet-Chrome Silk Canvas -->
+<body class="preloader-active">
+  <a href="#hero" class="skip-to-content">Skip to main content</a>
+
+  <!-- =====================================================================
+       PRECISION CROSSHAIR PRELOADER (idea.mp4 00:09 - 00:10)
+       ===================================================================== -->
+  <div id="preloader-curtain" class="preloader-curtain" aria-hidden="true">
+    <svg class="preloader-grid-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <line x1="0" y1="400" x2="1200" y2="400" class="hud-hairline" />
+      <line x1="600" y1="0" x2="600" y2="800" class="hud-hairline" />
+      <circle cx="600" cy="400" r="300" class="hud-circle" />
+      <circle cx="600" cy="400" r="460" class="hud-circle hud-circle-dashed" />
+      <circle cx="600" cy="100" r="3.5" class="hud-dot" />
+      <circle cx="600" cy="700" r="3.5" class="hud-dot" />
+      <circle cx="300" cy="400" r="3.5" class="hud-dot" />
+      <circle cx="900" cy="400" r="3.5" class="hud-dot" />
+    </svg>
+    <div class="preloader-center">
+      <span class="preloader-tag">[INITIATING PORTFOLIO]</span>
+      <div id="preloader-counter" class="preloader-counter">[00%]</div>
+    </div>
+  </div>
+
+  <!-- Full-Viewport Procedural Liquid Purple-Chrome Silk Canvas -->
   <canvas id="liquid-bg-canvas" aria-hidden="true"></canvas>
   <div class="ambient-readability-veil" aria-hidden="true"></div>
   <div id="cursor-ambient-glow" aria-hidden="true"></div>
 
-  <!-- Top Scroll-Progress Violet-Chrome Hairline Bar -->
+  <!-- Top Scroll-Progress Chrome Hairline Bar -->
   <div class="scroll-progress-track" aria-hidden="true">
     <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
   </div>
 
-  <!-- =======================================================================
-       FLOATING OBSIDIAN-GLASS PILL NAVBAR
-       ======================================================================= -->
-  <header class="site-header">
+  <!-- =====================================================================
+       EDITORIAL TOP NAVBAR (Image 1 Layout + Sticky Glass Chrome)
+       ===================================================================== -->
+  <header id="site-header" class="site-header">
     <div class="nav-shell">
-      <div class="obsidian-pill-nav specular-hover">
-        <a href="#top" data-magnetic class="brand-link magnetic-btn">
-          <span class="brand-monogram-ring">
-            <span class="brand-monogram">JC</span>
-          </span>
-          <span class="brand-handle">ceddd-15</span>
-        </a>
-
-        <nav id="desktop-nav" aria-label="Primary Navigation" class="desktop-nav">
-          <span id="nav-active-pill" class="nav-active-pill" aria-hidden="true"></span>
-          <a href="#projects" data-nav-target="projects" class="nav-link">Projects</a>
-          <a href="#skills" data-nav-target="skills" class="nav-link">Skills</a>
-          <a href="#notes" data-nav-target="notes" class="nav-link">Notes</a>
-          <a href="#education" data-nav-target="education" class="nav-link">Education</a>
-        </nav>
-
-        <div class="nav-actions">
-          <a
-            href="https://github.com/ceddd-15"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-magnetic
-            aria-label="GitHub Profile (@ceddd-15)"
-            title="GitHub (@ceddd-15)"
-            class="icon-pill-btn magnetic-btn"
-          >
-            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill-rule="evenodd"
-                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                clip-rule="evenodd"
-              ></path>
-            </svg>
+      <div class="editorial-nav">
+        <div class="nav-left-cluster">
+          <a href="#hero" data-magnetic class="brand-lockup magnetic-btn">
+            <span class="brand-emblem" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M4 5C8.5 5 10.5 9.5 12 12C13.5 14.5 15.5 19 20 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M20 5C15.5 5 13.5 9.5 12 12C10.5 14.5 8.5 19 4 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-wordmark">CEDDD</span>
           </a>
 
+          <nav id="desktop-nav" aria-label="Primary Navigation" class="desktop-nav">
+            <span id="nav-active-pill" class="nav-active-pill" aria-hidden="true"></span>
+            <a href="#hero" data-nav-target="hero" class="nav-link is-active">Hero</a>
+            <a href="#about" data-nav-target="about" class="nav-link">About</a>
+            <a href="#work" data-nav-target="work" class="nav-link">Work</a>
+            <a href="#services" data-nav-target="services" class="nav-link">Services</a>
+            <a href="#contact" data-nav-target="contact" class="nav-link">Contact</a>
+          </nav>
+        </div>
+
+        <div class="nav-actions">
+          <a href="#work" class="nav-arrow-circle" aria-label="Jump to Selected Work" data-magnetic>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+            </svg>
+          </a>
+          <a href="#work" data-magnetic class="btn-chrome-pill magnetic-btn">
+            View My Work
+          </a>
           <button
             id="mobile-menu-btn"
             type="button"
@@ -104,90 +116,172 @@
             class="icon-pill-btn mobile-menu-btn"
           >
             <svg id="menu-open-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
             </svg>
             <svg id="menu-close-icon" class="hidden" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
       </div>
 
-      <!-- Mobile Dropdown Menu -->
       <nav id="mobile-menu" aria-label="Mobile Navigation" class="mobile-menu-panel hidden">
-        <a href="#projects" data-nav-target="projects" class="mobile-nav-link">Projects</a>
-        <a href="#skills" data-nav-target="skills" class="mobile-nav-link">Skills</a>
-        <a href="#notes" data-nav-target="notes" class="mobile-nav-link">Notes</a>
-        <a href="#education" data-nav-target="education" class="mobile-nav-link">Education</a>
+        <a href="#hero" data-nav-target="hero" class="mobile-nav-link">Hero</a>
+        <a href="#about" data-nav-target="about" class="mobile-nav-link">About</a>
+        <a href="#work" data-nav-target="work" class="mobile-nav-link">Work</a>
+        <a href="#services" data-nav-target="services" class="mobile-nav-link">Services</a>
+        <a href="#experience" data-nav-target="experience" class="mobile-nav-link">Experience</a>
+        <a href="#contact" data-nav-target="contact" class="mobile-nav-link">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="site-main">
+  <main class="site-main">
     <!-- =====================================================================
-         HERO SECTION (OPEN NEGATIVE SPACE OVER LIQUID CHROME SILK)
+         SECTION 01: HERO (Image 1 Exact Composition + idea.mp4 Radar HUD)
          ===================================================================== -->
-    <section class="hero-section reveal-section is-visible" data-reveal="left">
+    <section id="hero" class="hero-stage is-visible">
+      <!-- Precision Concentric Crosshair Radar Overlay (idea.mp4 00:11) -->
+      <div id="hero-radar-layer" class="hero-radar-layer" aria-hidden="true">
+        <svg class="hero-radar-svg" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice">
+          <g class="radar-spin-slow">
+            <circle cx="620" cy="410" r="245" class="radar-ring" />
+            <circle cx="620" cy="410" r="390" class="radar-ring radar-ring-dashed" />
+            <circle cx="620" cy="410" r="540" class="radar-ring" />
+            <circle cx="620" cy="165" r="3" class="radar-node" />
+            <circle cx="865" cy="410" r="3" class="radar-node" />
+            <circle cx="620" cy="655" r="3" class="radar-node" />
+            <circle cx="375" cy="410" r="3" class="radar-node" />
+          </g>
+          <line x1="0" y1="410" x2="1440" y2="410" class="radar-axis" />
+          <line x1="620" y1="0" x2="620" y2="820" class="radar-axis" />
+          <line x1="210" y1="0" x2="1030" y2="820" class="radar-axis radar-axis-faint" />
+          <line x1="1030" y1="0" x2="210" y2="820" class="radar-axis radar-axis-faint" />
+        </svg>
+      </div>
+
+      <div class="container hero-container">
+        <!-- Far-left vertical social rail matching PIN / IN / X / FB -->
+        <aside class="hero-social-rail kinetic-fade-up" aria-label="Quick Social Links">
+          <a href="https://github.com/ceddd-15" target="_blank" rel="noopener noreferrer" title="GitHub (@ceddd-15)">GH</a>
+          <button type="button" data-copy-text="josh.corpuz@ciit.edu.ph" data-copy-label="Copied email address" title="Copy Email">EM</button>
+          <button type="button" data-open-cv title="Open Resume / CV">CV</button>
+          <a href="#contact" title="Contact Form">CT</a>
+        </aside>
+
+        <!-- Left-Center Frameless Natural Portrait Cutout + Spinning Seal -->
+        <div class="hero-portrait-col">
+          <div class="hero-portrait-frame">
+            <img
+              src="assets/josh-portrait-cutout.png"
+              alt="Josh Cedrick Corpuz portrait"
+              class="hero-portrait-img"
+            />
+          </div>
+
+          <!-- Rotating Circular Stamp Seal (Image 1 bottom-left badge) -->
+          <button
+            type="button"
+            data-open-cv
+            class="hero-stamp-badge"
+            aria-label="Open Resume / CV of Josh Corpuz"
+            title="Open Resume / CV"
+          >
+            <svg viewBox="0 0 120 120" class="stamp-svg" aria-hidden="true">
+              <defs>
+                <path id="stamp-circle-path" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+              </defs>
+              <circle cx="60" cy="60" r="56" class="stamp-ring-outer" />
+              <circle cx="60" cy="60" r="28" class="stamp-ring-inner" />
+              <text class="stamp-text">
+                <textPath href="#stamp-circle-path" startOffset="0%">
+                  BSCS DEVELOPER • JOSH CORPUZ • ANTIPOLO PH •
+                </textPath>
+              </text>
+            </svg>
+            <span class="stamp-center-mark" aria-hidden="true">JC</span>
+          </button>
+        </div>
+
+        <!-- Right-Center Editorial Copy & Giant Chrome Nameplate -->
+        <div class="hero-copy-col">
+          <p class="hero-intro-copy kinetic-mask-up">
+            I'M AN INTERMEDIATE FULL-STACK &amp; APPLICATION DEVELOPER FOCUSED ON BUILDING REFINED,
+            PURPOSEFUL, AND VISUALLY ENGAGING DIGITAL EXPERIENCES.
+          </p>
+
+          <h1 class="hero-nameplate">
+            <span class="nameplate-line nameplate-line-1">
+              <span class="copyright-mark chrome-metallic-text">&copy;</span>
+              <span class="chrome-metallic-text chrome-sheen-animate">JOSH</span>
+            </span>
+            <span class="nameplate-line nameplate-line-2 chrome-metallic-text chrome-sheen-animate">
+              CORPUZ
+            </span>
+          </h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 02: ABOUT ME (Light Pearl Chrome-Lavender Sheet, Image 1 Layout)
+         ===================================================================== -->
+    <section id="about" class="about-sheet-section">
       <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div class="hero-eyebrow kinetic-slide-left">
-              <span>BS Computer Science &middot; CIIT</span>
-            </div>
+        <div class="about-editorial-grid">
+          <!-- Row 1 Left: Giant ABOUT ME -->
+          <div class="about-heading-cell reveal-item" data-reveal="up">
+            <span class="light-tag">[01 // PROFILE]</span>
+            <h2 class="about-title">ABOUT ME</h2>
+          </div>
 
-            <h1 class="hero-headline">
-              <span class="chrome-metallic-text chrome-sheen-animate wipe-line wipe-line-1">JOSH CEDRICK</span>
-              <span class="chrome-violet-text chrome-sheen-animate wipe-line wipe-line-2">M. CORPUZ</span>
-            </h1>
-
-            <p class="hero-summary kinetic-enter kinetic-delay-3">
-              Intermediate web and application developer with 2 years of experience in full-stack
-              development. Proficient in C++, HTML, CSS, and Dart—as well as MySQL, SQLite, and
-              Firebase for database management.
+          <!-- Row 1 Right: 01 WHO I AM -->
+          <div class="about-step-01 reveal-item" data-reveal="up" style="--delay: 90ms;">
+            <span class="step-index">01</span>
+            <h3 class="step-heading">WHO I AM</h3>
+            <p class="step-copy">
+              I'm Josh Cedrick M. Corpuz, a BS Computer Science student at CIIT College of Innovation
+              and Integrated Technology with 2 years of experience building full-stack web apps,
+              mobile software, and C++ systems.
             </p>
+          </div>
 
-            <div class="hero-cta-row kinetic-enter kinetic-delay-4">
-              <a href="#projects" data-magnetic class="btn-violet-primary magnetic-btn">
-                <span>Explore Projects</span>
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                </svg>
-              </a>
+          <!-- Row 2 Middle-Left: 02 MY JOURNEY -->
+          <div class="about-step-02 reveal-item" data-reveal="up" style="--delay: 140ms;">
+            <span class="step-index">02</span>
+            <h3 class="step-heading">MY JOURNEY</h3>
+            <p class="step-copy">
+              From graduating STEM at Sumulong Memorial High School (95/100 GWA) and designing
+              campus models in SketchUp to shipping MERN stores, Flutter apps, and soldered
+              CESCON prototypes.
+            </p>
+          </div>
 
-              <button type="button" data-open-cv data-magnetic class="btn-obsidian-outline magnetic-btn specular-hover">
-                <span>Resume / CV</span>
-              </button>
-            </div>
-
-            <!-- Open Horizontal Hairline Metric Strip -->
-            <div class="hero-metrics kinetic-wipe">
-              <div class="metric-cell">
-                <div id="hero-project-count" class="metric-value">10</div>
-                <div class="metric-label">Projects</div>
-              </div>
-              <div class="metric-cell">
-                <div class="metric-value">2 Years</div>
-                <div class="metric-label">Web &amp; App Dev</div>
-              </div>
-              <div class="metric-cell">
-                <div class="metric-value accent">3.28</div>
-                <div class="metric-label">CIIT GPA</div>
-              </div>
+          <!-- Row 3 Left-Center: Framed Portrait Card -->
+          <div class="about-photo-cell reveal-item" data-reveal="up" style="--delay: 160ms;">
+            <div class="about-photo-frame parallax-el" data-parallax="0.06">
+              <img
+                src="assets/josh-portrait-cutout.png"
+                alt="Josh Corpuz portrait"
+                class="about-photo-img"
+              />
+              <span class="about-photo-badge">ANTIPOLO, PH &middot; @CEDDD-15</span>
             </div>
           </div>
 
-          <!-- Right Side: Interactive Liquid Purple-Chrome Metaball/Ribbon Sculpture -->
-          <div class="hero-sculpture-col kinetic-slide-right">
-            <div
-              id="chrome-sculpture-container"
-              role="img"
-              class="chrome-sculpture-container"
-              aria-label="Interactive liquid purple-chrome sculpture — move cursor or click to trigger shockwave ripples"
-            >
-              <canvas id="chrome-sculpture-canvas" class="chrome-sculpture-canvas"></canvas>
-              <div class="chrome-sculpture-hint">
-                Interactive Chrome &middot; Click to Ripple
-              </div>
+          <!-- Row 3 Right: 03 MY APPROACH + Pill CTA -->
+          <div class="about-step-03 reveal-item" data-reveal="up" style="--delay: 200ms;">
+            <span class="step-index">03</span>
+            <h3 class="step-heading">MY APPROACH</h3>
+            <p class="step-copy">
+              I believe strong software balances crisp architecture, deterministic performance, and
+              tactile visual craft—whether in React, Flutter, MySQL, Firebase, or C++.
+            </p>
+            <div class="about-cta-group">
+              <button type="button" data-open-cv data-magnetic class="btn-dark-pill magnetic-btn">
+                <span class="pill-arrow-badge" aria-hidden="true">&rarr;</span>
+                <span>Get To Know Me (CV)</span>
+              </button>
             </div>
           </div>
         </div>
@@ -195,23 +289,92 @@
     </section>
 
     <!-- =====================================================================
-         SECTION 01: PROJECTS & REPOSITORIES (OPEN 1PX HAIRLINE INDEX 01–10)
+         SECTION 03: SELECTED WORK & PROTOTYPES (Image 1 Header + idea.mp4 Staggered Cards)
          ===================================================================== -->
-    <section id="projects" class="section-block reveal-section" data-reveal="left">
+    <section id="work" class="work-section">
       <div class="container">
-        <div class="section-glass-surface">
-          <div class="projects-header">
-            <div class="section-heading-group">
-              <p class="eyebrow">01 // Selected Work</p>
-              <h2 class="section-title">Projects &amp; Repositories</h2>
-              <p class="section-subtitle">
-                Most of what I've shipped over the last two years: solo full-stack builds, backend
-                systems, C++ ports, and soldered hardware prototypes. Open any project to inspect
-                the repo or try a live demo.
-              </p>
-            </div>
+        <div class="work-top-bar reveal-item" data-reveal="up">
+          <div class="work-title-wrap">
+            <span class="dark-tag">[02 // DESIGN &amp; ENGINEERING PROTOTYPES]</span>
+            <h2 class="work-section-title">SELECTED WORK</h2>
+            <p class="work-section-sub">
+              Full-stack builds, C++ ports, mobile apps, and hardware prototypes—click any build to
+              inspect architecture or run live interactive previews.
+            </p>
+          </div>
+          <div class="work-dots-meta" aria-hidden="true">
+            <span class="dot-item is-active"></span>
+            <span class="dot-item"></span>
+            <span class="dot-item"></span>
+            <span class="dot-item"></span>
+            <span class="dot-item"></span>
+            <span class="dot-item"></span>
+          </div>
+        </div>
 
-            <!-- Sliding-Pill Category Filter Bar (Rendered dynamically from data/projects.js) -->
+        <!-- 3-Column Live Interactive Preview Showcase (idea.mp4 00:12 - 00:13 Staggered Parallax) -->
+        <div class="featured-trio-grid">
+          <article class="trio-card trio-card-1 reveal-item" data-reveal="up" data-open-preview="01" tabindex="0" role="button">
+            <div class="trio-card-head">
+              <span class="trio-spec-label">FULL-STACK MERN</span>
+              <span class="trio-spec-value">01 / CEDCYCLES</span>
+            </div>
+            <div class="trio-card-visual">
+              <div class="trio-visual-grid" aria-hidden="true"></div>
+              <div class="trio-chrome-orb">
+                <span class="orb-badge">LIVE SITE</span>
+                <strong>CedCycles</strong>
+                <small>React &middot; Express &middot; MongoDB</small>
+              </div>
+            </div>
+            <div class="trio-card-foot">
+              <span>Interactive Storefront &amp; Cart</span>
+              <span class="trio-launch">Launch Preview &rarr;</span>
+            </div>
+          </article>
+
+          <article class="trio-card trio-card-2 reveal-item" data-reveal="up" style="--delay: 90ms;" data-open-preview="02" tabindex="0" role="button">
+            <div class="trio-card-head">
+              <span class="trio-spec-label">CONSOLE KIOSK</span>
+              <span class="trio-spec-value">02 / COMPROG</span>
+            </div>
+            <div class="trio-card-visual">
+              <div class="trio-visual-grid" aria-hidden="true"></div>
+              <div class="trio-chrome-orb">
+                <span class="orb-badge">LIVE CLI</span>
+                <strong>comProg_finals</strong>
+                <small>C++ &middot; File I/O &middot; Kiosk</small>
+              </div>
+            </div>
+            <div class="trio-card-foot">
+              <span>Interactive C++ Terminal Emulator</span>
+              <span class="trio-launch">Launch Preview &rarr;</span>
+            </div>
+          </article>
+
+          <article class="trio-card trio-card-3 reveal-item" data-reveal="up" style="--delay: 180ms;" data-open-preview="03" tabindex="0" role="button">
+            <div class="trio-card-head">
+              <span class="trio-spec-label">TURN-BASED PORT</span>
+              <span class="trio-spec-value">03 / MEMORE-RPG</span>
+            </div>
+            <div class="trio-card-visual">
+              <div class="trio-visual-grid" aria-hidden="true"></div>
+              <div class="trio-chrome-orb">
+                <span class="orb-badge">LIVE RPG</span>
+                <strong>memore-rpg</strong>
+                <small>C++ &middot; Python &middot; JSON</small>
+              </div>
+            </div>
+            <div class="trio-card-foot">
+              <span>Playable C++ Text Adventure</span>
+              <span class="trio-launch">Launch Preview &rarr;</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Filterable Complete 01-10 Repository Index -->
+        <div class="repo-index-block reveal-item" data-reveal="up">
+          <div class="repo-index-controls">
             <div id="project-filters" role="tablist" aria-label="Filter Projects" class="filter-bar"></div>
           </div>
 
@@ -226,37 +389,72 @@
     </section>
 
     <!-- =====================================================================
-         SECTION 02: TECHNICAL SKILLS LEDGER (EXACT CV PROFICIENCY TIERS)
+         SECTION 04: SERVICES & INTERACTIVE STACK (idea.mp4 00:07 & 00:14 Crosshair Stage)
          ===================================================================== -->
-    <section id="skills" class="section-block reveal-section" data-reveal="right">
+    <section id="services" class="services-section">
       <div class="container">
-        <div class="section-glass-surface">
-          <div class="section-header-split">
-            <div class="section-heading-group">
-              <p class="eyebrow">02 // Technical Stack</p>
-              <h2 class="section-title">Technical Skills</h2>
+        <div class="services-split-grid">
+          <!-- Left Sticky Column with idea.mp4 00:14 Precision Centerpiece -->
+          <div class="services-sticky-col">
+            <span class="dark-tag">[03 // CAPABILITIES &amp; STACK]</span>
+            <h2 class="services-title">ENGINEERING CRAFT &amp; SERVICES</h2>
+            <p class="services-copy">
+              Select any technical skill pill to trace linked projects across my portfolio, or expand
+              the build notes for implementation details.
+            </p>
+
+            <!-- Interactive Crosshair Sculpture Centerpiece (idea.mp4 00:14 - 00:15) -->
+            <div id="chrome-sculpture-container" class="crosshair-stage" role="img" aria-label="Interactive liquid purple-chrome sculpture inside precision crosshair stage">
+              <svg class="stage-crosshair-svg" viewBox="0 0 400 400" aria-hidden="true">
+                <circle cx="200" cy="200" r="145" class="stage-ring" />
+                <circle cx="200" cy="200" r="95" class="stage-ring stage-ring-dash" />
+                <line x1="0" y1="200" x2="400" y2="200" class="stage-axis" />
+                <line x1="200" y1="0" x2="200" y2="400" class="stage-axis" />
+                <line x1="200" y1="200" x2="345" y2="95" class="stage-callout-line" />
+                <line x1="200" y1="200" x2="350" y2="295" class="stage-callout-line" />
+                <line x1="200" y1="200" x2="62" y2="310" class="stage-callout-line" />
+              </svg>
+              <canvas id="chrome-sculpture-canvas" class="chrome-sculpture-canvas"></canvas>
+              <span class="stage-callout callout-top-right">FULL-STACK &amp; UI</span>
+              <span class="stage-callout callout-bottom-right">C++ &amp; FLUTTER</span>
+              <span class="stage-callout callout-bottom-left">DB &amp; HARDWARE</span>
             </div>
-            <p class="header-hint">Click any skill pill to trace linked projects</p>
           </div>
 
-          <div id="skills-ledger-grid" class="skills-grid"></div>
-
-          <!-- Collapsible Linked Projects Drawer -->
-          <div id="skill-linked-drawer" class="smooth-collapse">
-            <div class="smooth-collapse-inner">
-              <div class="skill-drawer-content">
-                <div class="skill-drawer-header">
-                  <div class="skill-drawer-title">
-                    <span class="status-dot" aria-hidden="true"></span>
-                    <span>Projects using</span>
-                    <strong id="selected-skill-name">C++</strong>
-                  </div>
-                  <button id="clear-skill-btn" type="button" class="skill-clear-btn">
-                    Clear &times;
-                  </button>
-                </div>
-                <div id="skill-linked-projects" class="skill-linked-list"></div>
+          <!-- Right Scrolling Column: Skills Ledger + Linked Drawer + Build Notes -->
+          <div class="services-right-col">
+            <div class="surface-card reveal-item" data-reveal="up">
+              <div class="surface-card-head">
+                <h3 class="surface-card-title">Technical Stack</h3>
+                <span class="surface-card-hint">Click any skill to trace builds</span>
               </div>
+              <div id="skills-ledger-grid" class="skills-grid"></div>
+
+              <div id="skill-linked-drawer" class="smooth-collapse">
+                <div class="smooth-collapse-inner">
+                  <div class="skill-drawer-content">
+                    <div class="skill-drawer-header">
+                      <div class="skill-drawer-title">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Projects using</span>
+                        <strong id="selected-skill-name">C++</strong>
+                      </div>
+                      <button id="clear-skill-btn" type="button" class="skill-clear-btn">
+                        Clear &times;
+                      </button>
+                    </div>
+                    <div id="skill-linked-projects" class="skill-linked-list"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface-card reveal-item" data-reveal="up" style="--delay: 100ms;">
+              <div class="surface-card-head">
+                <h3 class="surface-card-title">Engineering Build Notes</h3>
+                <span class="surface-card-hint">Field log</span>
+              </div>
+              <div id="notes-accordion-list" class="notes-list"></div>
             </div>
           </div>
         </div>
@@ -264,81 +462,218 @@
     </section>
 
     <!-- =====================================================================
-         SECTION 03: ENGINEERING BUILD NOTES ACCORDION (VERBATIM)
+         SECTION 05: BUILT THROUGH EXPERIENCE (Image 1 Exact Asymmetric Bento Grid)
          ===================================================================== -->
-    <section id="notes" class="section-block reveal-section" data-reveal="left">
+    <section id="experience" class="experience-bento-section">
       <div class="container">
-        <div class="section-glass-surface">
-          <div class="section-heading-group">
-            <p class="eyebrow">03 // Log</p>
-            <h2 class="section-title">Build Notes</h2>
-            <p class="section-subtitle">
-              Practical notes from porting software runtimes, assembling convention hardware, and
-              stabilizing multiplayer game builds.
+        <div class="bento-timeline-grid">
+          <!-- Row 1 Left: 2022 Dark Card -->
+          <article class="bento-card bento-card-dark bento-2022 reveal-item" data-reveal="up">
+            <div class="bento-year-outline">2022</div>
+            <div class="bento-card-body">
+              <h3 class="bento-card-title">THE BEGINNING</h3>
+              <p class="bento-card-copy">
+                Entered STEM at Sumulong Memorial High School (95/100 GWA). Built analytical
+                discipline in mathematics, logic, and structured problem solving.
+              </p>
+            </div>
+          </article>
+
+          <!-- Row 1 Right: Giant Heading -->
+          <div class="bento-heading-block reveal-item" data-reveal="up" style="--delay: 80ms;">
+            <span class="dark-tag">[04 // MILESTONES]</span>
+            <h2 class="bento-main-title">BUILT THROUGH EXPERIENCE</h2>
+            <p class="bento-main-sub">
+              My journey into software engineering began with curiosity about how visual systems and
+              code interact—evolving from spatial SketchUp modeling into full-stack web apps, C++
+              ports, and hardware prototypes.
             </p>
           </div>
 
-          <div id="notes-accordion-list" class="notes-list"></div>
+          <!-- Row 2 Left: 2024 Highlighted Light Chrome-Lavender Card (Matches Image 1 Cream 2018 Card!) -->
+          <article class="bento-card bento-card-chrome bento-2024 reveal-item" data-reveal="up" style="--delay: 100ms;">
+            <div class="bento-year-outline bento-year-on-chrome">2024</div>
+            <div class="bento-card-body">
+              <h3 class="bento-card-title">CIIT &amp; WORK IMMERSION</h3>
+              <p class="bento-card-copy">
+                Completed Work Immersion designing an improved school open-space scale model in
+                SketchUp, then began BS Computer Science at CIIT (3.28/4.00 GPA).
+              </p>
+            </div>
+          </article>
+
+          <!-- Row 2 Right: 2025 Dark Card -->
+          <article class="bento-card bento-card-dark bento-2025 reveal-item" data-reveal="up" style="--delay: 160ms;">
+            <div class="bento-year-outline">2025</div>
+            <div class="bento-card-body">
+              <h3 class="bento-card-title">SYSTEMS &amp; HARDWARE</h3>
+              <p class="bento-card-copy">
+                Shipped CedCycles full-stack web app, Kachingko Java desktop app, memore-rpg C++
+                port, and soldered the SoundCheck hardware unit for CESCON.
+              </p>
+            </div>
+          </article>
+
+          <!-- Row 3 Center-Left: 2026 Dark Card -->
+          <article class="bento-card bento-card-dark bento-2026 reveal-item" data-reveal="up" style="--delay: 120ms;">
+            <div class="bento-year-outline">2026</div>
+            <div class="bento-card-body">
+              <h3 class="bento-card-title">BUILDING WITH PURPOSE</h3>
+              <p class="bento-card-copy">
+                Engineered multiplayer connectivity on Hakton_TableTop, Arnis AI movement capture,
+                and interactive purple-chrome web craftsmanship with intent.
+              </p>
+            </div>
+          </article>
+
+          <!-- Row 3 Right: Square Portrait Card (Matches Image 1 Right Photo Square!) -->
+          <div class="bento-photo-card reveal-item" data-reveal="up" style="--delay: 180ms;">
+            <img
+              src="assets/josh-portrait-cutout.png"
+              alt="Josh Cedrick Corpuz studio portrait"
+              class="bento-photo-img"
+            />
+            <span class="bento-photo-caption">2026 &middot; CIIT BSCS</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         SECTION 04: EDUCATION & EXPERIENCE TIMELINE (SCROLL-ANIMATED RAIL)
+         SECTION 06: LET'S CREATE SOMETHING (Image 1 Exact Contact Form Split)
          ===================================================================== -->
-    <section id="education" class="section-block reveal-section" data-reveal="right">
+    <section id="contact" class="contact-section">
       <div class="container">
-        <div class="section-glass-surface">
-          <div class="section-heading-group">
-            <p class="eyebrow">04 // Background</p>
-            <h2 class="section-title">Education &amp; Experience</h2>
-          </div>
-
-          <div id="timeline-container" class="timeline-grid">
-            <div class="timeline-col">
-              <div class="timeline-col-label">Education</div>
-              <div class="timeline-rail-wrap">
-                <div class="timeline-base-rail" aria-hidden="true"></div>
-                <div id="education-scroll-rail" class="timeline-fill-rail" aria-hidden="true"></div>
-                <div id="education-entries" style="display:flex;flex-direction:column;gap:2.15rem;"></div>
-              </div>
+        <div class="contact-split-grid">
+          <div class="contact-left-col reveal-item" data-reveal="up">
+            <div>
+              <span class="dark-tag">[05 // INQUIRIES]</span>
+              <h2 class="contact-title">LET'S CREATE SOMETHING</h2>
+              <p class="contact-copy">
+                Have a project in mind, a technical challenge to solve, or want to collaborate on a
+                web, mobile, or systems build? I'd love to hear what you're working on.
+              </p>
             </div>
 
-            <div class="timeline-col">
-              <div class="timeline-col-label">Experience</div>
-              <div class="timeline-rail-wrap">
-                <div class="timeline-exp-rail" aria-hidden="true"></div>
-                <div id="experience-entries"></div>
+            <div class="contact-avatar-bar">
+              <img
+                src="assets/josh-portrait-cutout.png"
+                alt="Josh Corpuz avatar"
+                class="contact-avatar-img"
+              />
+              <div class="contact-direct-meta">
+                <button
+                  type="button"
+                  data-copy-text="+63 950 244 618"
+                  data-copy-label="Copied phone number"
+                  class="contact-copy-link"
+                >
+                  +63 950 244 618
+                </button>
+                <button
+                  type="button"
+                  data-copy-text="josh.corpuz@ciit.edu.ph"
+                  data-copy-label="Copied email address"
+                  class="contact-copy-link"
+                >
+                  josh.corpuz@ciit.edu.ph
+                </button>
               </div>
             </div>
           </div>
+
+          <form id="contact-form" class="contact-form-card reveal-item" data-reveal="up" style="--delay: 100ms;" novalidate>
+            <div class="form-row-2">
+              <label class="form-field">
+                <span class="form-label">Full Name *</span>
+                <input type="text" name="name" required placeholder="Alex Rivera" class="form-input" />
+              </label>
+              <label class="form-field">
+                <span class="form-label">Email Address *</span>
+                <input type="email" name="email" required placeholder="alex@company.com" class="form-input" />
+              </label>
+            </div>
+
+            <div class="form-row-2">
+              <label class="form-field">
+                <span class="form-label">Project Name *</span>
+                <input type="text" name="project" required placeholder="Web App / Portfolio / System" class="form-input" />
+              </label>
+              <label class="form-field">
+                <span class="form-label">Scope / Timeline</span>
+                <select name="scope" class="form-input form-select">
+                  <option value="Full-Stack Web App">Full-Stack Web App</option>
+                  <option value="Mobile App (Flutter)">Mobile App (Flutter)</option>
+                  <option value="C++ / Systems Tooling">C++ / Systems Tooling</option>
+                  <option value="Internship / Role Inquiry">Internship / Role Inquiry</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="form-field">
+              <span class="form-label">Project Details *</span>
+              <textarea name="details" rows="4" required placeholder="Type here..." class="form-input form-textarea"></textarea>
+            </label>
+
+            <div class="form-submit-row">
+              <button type="submit" data-magnetic class="btn-chrome-pill btn-submit-form magnetic-btn">
+                <span class="pill-arrow-circle" aria-hidden="true">&rarr;</span>
+                <span>Submit Now</span>
+              </button>
+              <span id="contact-form-status" class="form-status-hint">Direct to josh.corpuz@ciit.edu.ph</span>
+            </div>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- =======================================================================
-       MINIMAL FOOTER
-       ======================================================================= -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>Josh Cedrick M. Corpuz</strong>
-        <span aria-hidden="true">&middot;</span>
-        <span>ceddd-15</span>
+  <!-- =====================================================================
+       SECTION 07: FRAMED CHROME CTA BANNER & 3-COLUMN FOOTER (Image 1 Exact Frame)
+       ===================================================================== -->
+  <footer class="framed-footer-shell">
+    <div class="framed-footer-inner">
+      <div class="footer-cta-block reveal-item" data-reveal="up">
+        <h2 class="footer-cta-title">LET'S BRING<br />IDEAS TO LIFE</h2>
+        <div class="footer-cta-actions">
+          <a href="#contact" data-magnetic class="btn-chrome-pill magnetic-btn">
+            <span class="pill-arrow-circle" aria-hidden="true">&rarr;</span>
+            <span>Contact Me Now</span>
+          </a>
+        </div>
       </div>
 
-      <div class="footer-links">
-        <button
-          type="button"
-          data-copy-text="josh.corpuz@ciit.edu.ph"
-          data-copy-label="Copied email address"
-        >
-          josh.corpuz@ciit.edu.ph
-        </button>
-        <a href="https://github.com/ceddd-15" target="_blank" rel="noopener noreferrer">
-          github.com/ceddd-15
-        </a>
+      <div class="footer-directory-grid">
+        <div class="footer-dir-col">
+          <span class="footer-dir-label">Essentials</span>
+          <a href="#hero">Home</a>
+          <a href="#about">About Me</a>
+          <a href="#work">My Work</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact Me</a>
+        </div>
+
+        <div class="footer-dir-col">
+          <span class="footer-dir-label">Capabilities</span>
+          <a href="#work">Full-Stack Web Dev</a>
+          <a href="#work">Flutter &amp; Mobile UI</a>
+          <a href="#work">C++ &amp; Systems Ports</a>
+          <a href="#services">MySQL &amp; Firebase</a>
+          <a href="#services">Hardware Prototyping</a>
+        </div>
+
+        <div class="footer-dir-col">
+          <span class="footer-dir-label">Connect</span>
+          <a href="https://github.com/ceddd-15" target="_blank" rel="noopener noreferrer">GitHub (@ceddd-15)</a>
+          <button type="button" data-copy-text="josh.corpuz@ciit.edu.ph" data-copy-label="Copied email address">Email Josh</button>
+          <button type="button" data-open-cv>Print-Ready CV</button>
+          <a href="#experience">CIIT BSCS &middot; Antipolo</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>&copy; 2026 JOSH CEDRICK M. CORPUZ (CEDDD-15). ALL RIGHTS RESERVED.</span>
+        <span>PURPLE CHROME EDITION &middot; V2</span>
       </div>
     </div>
   </footer>
@@ -391,7 +726,7 @@
             class="icon-pill-btn"
           >
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
@@ -403,7 +738,6 @@
           <p id="inspect-role" class="modal-role">Role</p>
         </div>
 
-        <!-- Tab Pane 1: Overview -->
         <div id="inspect-overview-pane" style="display:flex;flex-direction:column;gap:1.35rem;">
           <div>
             <div class="modal-field-label">Contribution &amp; Scope</div>
@@ -416,7 +750,6 @@
           </div>
         </div>
 
-        <!-- Tab Pane 2: Interactive Live Preview Stage -->
         <div id="inspect-preview-pane" class="hidden"></div>
 
         <div class="modal-footer-bar">
@@ -434,7 +767,7 @@
             >
               <span>GitHub</span>
               <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
               </svg>
             </a>
           </div>
@@ -444,7 +777,7 @@
   </div>
 
   <!-- =======================================================================
-       MODAL B: PRINT-READY CV MODAL (EXACT VERBATIM CV)
+       MODAL B: PRINT-READY CV MODAL
        ======================================================================= -->
   <div
     id="cv-modal"
@@ -458,11 +791,7 @@
         <div class="modal-header-actions">
           <button id="download-cv-btn" type="button" class="btn-chrome-solid">
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"
-              ></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
             </svg>
             <span>Download</span>
           </button>
@@ -480,23 +809,21 @@
             class="icon-pill-btn"
           >
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
       </div>
 
-      <!-- Verbatim CV Sheet (Rendered from data/cv.js) -->
       <div id="cv-printable-sheet" class="cv-sheet"></div>
     </div>
   </div>
 
-  <!-- Non-Intrusive Toast Notification -->
+  <!-- Toast Notification -->
   <div id="toast-notification" role="status" aria-live="polite" class="toast-notification">
     <span id="toast-message">Copied to clipboard</span>
   </div>
 
-  <!-- Native ES Module Entry Point -->
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

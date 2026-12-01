@@ -1,6 +1,7 @@
 /**
- * Interactions Module — Spotlights, Magnetic Physics, Scroll Observers,
- * Active Nav Pill, Filter Tabs, Skills Tracing & Build Notes Accordion
+ * Interactions Module — idea.mp4 Preloader, Crosshair Radar Tracking,
+ * Scroll Parallax & Contrast Header, Spotlights, Magnetic Physics,
+ * Filter Tabs, Skills Tracing, Build Notes, Contact Form & Liquid Chrome Sculpture
  */
 
 import { renderProjects, renderSkillLinkedProjects } from './render.js';
@@ -8,7 +9,92 @@ import { renderProjects, renderSkillLinkedProjects } from './render.js';
 let activeSkillFilter = null;
 
 /**
- * Cursor-tracking radial hover spotlight on each project index row (rAF-throttled)
+ * Precision Crosshair Preloader (idea.mp4 00:09 - 00:10)
+ */
+export function initPreloader() {
+  const curtain = document.getElementById('preloader-curtain');
+  const counter = document.getElementById('preloader-counter');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!curtain || reduceMotion) {
+    document.body.classList.remove('preloader-active');
+    document.body.classList.add('is-ready');
+    if (curtain) curtain.remove();
+    return;
+  }
+
+  let progress = 0;
+  const duration = 760;
+  const start = performance.now();
+
+  function tick(now) {
+    const elapsed = now - start;
+    const t = Math.min(1, elapsed / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    progress = Math.round(eased * 100);
+    if (counter) {
+      counter.textContent = `[${String(progress).padStart(2, '0')}%]`;
+    }
+
+    if (t < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      setTimeout(() => {
+        curtain.classList.add('is-done');
+        document.body.classList.remove('preloader-active');
+        document.body.classList.add('is-ready');
+        setTimeout(() => {
+          curtain.remove();
+        }, 820);
+      }, 110);
+    }
+  }
+
+  requestAnimationFrame(tick);
+}
+
+/**
+ * Cursor-tracking subtle parallax on Hero Precision Radar HUD
+ */
+function initHeroRadarTracking() {
+  const hero = document.getElementById('hero');
+  const radar = document.getElementById('hero-radar-layer');
+  if (
+    !hero ||
+    !radar ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    window.matchMedia('(hover: none)').matches
+  ) {
+    return;
+  }
+
+  let rafId = null;
+  let dx = 0;
+  let dy = 0;
+
+  hero.addEventListener(
+    'mousemove',
+    (e) => {
+      const rect = hero.getBoundingClientRect();
+      dx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 26;
+      dy = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 18;
+      if (!rafId) {
+        rafId = requestAnimationFrame(() => {
+          rafId = null;
+          radar.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        });
+      }
+    },
+    { passive: true }
+  );
+
+  hero.addEventListener('mouseleave', () => {
+    radar.style.transform = 'translate3d(0px, 0px, 0)';
+  });
+}
+
+/**
+ * Cursor-tracking radial hover spotlight on each project index row
  */
 export function bindRowSpotlights() {
   if (window.matchMedia('(hover: none)').matches) return;
@@ -22,18 +108,22 @@ export function bindRowSpotlights() {
     row.addEventListener('mouseenter', () => {
       rect = row.getBoundingClientRect();
     });
-    row.addEventListener('mousemove', (e) => {
-      if (!rect) rect = row.getBoundingClientRect();
-      pendingX = e.clientX - rect.left;
-      pendingY = e.clientY - rect.top;
-      if (!rafId) {
-        rafId = requestAnimationFrame(() => {
-          rafId = null;
-          row.style.setProperty('--mouse-x', `${pendingX}px`);
-          row.style.setProperty('--mouse-y', `${pendingY}px`);
-        });
-      }
-    }, { passive: true });
+    row.addEventListener(
+      'mousemove',
+      (e) => {
+        if (!rect) rect = row.getBoundingClientRect();
+        pendingX = e.clientX - rect.left;
+        pendingY = e.clientY - rect.top;
+        if (!rafId) {
+          rafId = requestAnimationFrame(() => {
+            rafId = null;
+            row.style.setProperty('--mouse-x', `${pendingX}px`);
+            row.style.setProperty('--mouse-y', `${pendingY}px`);
+          });
+        }
+      },
+      { passive: true }
+    );
     row.addEventListener('mouseleave', () => {
       rect = null;
     });
@@ -74,17 +164,21 @@ function initMagneticButtons() {
     el.addEventListener('mouseenter', () => {
       rect = el.getBoundingClientRect();
     });
-    el.addEventListener('mousemove', (e) => {
-      if (!rect) rect = el.getBoundingClientRect();
-      pendingDx = e.clientX - (rect.left + rect.width / 2);
-      pendingDy = e.clientY - (rect.top + rect.height / 2);
-      if (!rafId) {
-        rafId = requestAnimationFrame(() => {
-          rafId = null;
-          el.style.transform = `translate(${(pendingDx * 0.2).toFixed(1)}px, ${(pendingDy * 0.24).toFixed(1)}px)`;
-        });
-      }
-    }, { passive: true });
+    el.addEventListener(
+      'mousemove',
+      (e) => {
+        if (!rect) rect = el.getBoundingClientRect();
+        pendingDx = e.clientX - (rect.left + rect.width / 2);
+        pendingDy = e.clientY - (rect.top + rect.height / 2);
+        if (!rafId) {
+          rafId = requestAnimationFrame(() => {
+            rafId = null;
+            el.style.transform = `translate(${(pendingDx * 0.18).toFixed(1)}px, ${(pendingDy * 0.22).toFixed(1)}px)`;
+          });
+        }
+      },
+      { passive: true }
+    );
     el.addEventListener('mouseleave', () => {
       rect = null;
       if (rafId) {
@@ -110,8 +204,8 @@ function initCursorAmbientGlow() {
   let targetY = window.innerHeight * 0.35;
   let currentX = targetX;
   let currentY = targetY;
-  let hw = glow.offsetWidth / 2 || 256;
-  let hh = glow.offsetHeight / 2 || 256;
+  let hw = glow.offsetWidth / 2 || 240;
+  let hh = glow.offsetHeight / 2 || 240;
   let visible = false;
   let rafId = null;
 
@@ -127,15 +221,11 @@ function initCursorAmbientGlow() {
     }
   }
 
-  function startGlowLoop() {
-    if (!rafId) rafId = requestAnimationFrame(tickGlow);
-  }
-
   window.addEventListener(
     'resize',
     () => {
-      hw = glow.offsetWidth / 2 || 256;
-      hh = glow.offsetHeight / 2 || 256;
+      hw = glow.offsetWidth / 2 || 240;
+      hh = glow.offsetHeight / 2 || 240;
     },
     { passive: true }
   );
@@ -149,7 +239,7 @@ function initCursorAmbientGlow() {
         visible = true;
         glow.style.opacity = '1';
       }
-      startGlowLoop();
+      if (!rafId) rafId = requestAnimationFrame(tickGlow);
     },
     { passive: true }
   );
@@ -160,126 +250,25 @@ function initCursorAmbientGlow() {
   });
 }
 
+/**
+ * Scroll Mechanics: Progress Bar, Header Light/Dark Contrast, Active Nav Pill & Parallax
+ */
 function initScrollMechanics() {
   const progressBar = document.getElementById('scroll-progress-bar');
+  const siteHeader = document.getElementById('site-header');
   const navPill = document.getElementById('nav-active-pill');
   const desktopNav = document.getElementById('desktop-nav');
   const navLinks = document.querySelectorAll('.nav-link');
   const mobileLinks = document.querySelectorAll('.mobile-nav-link[data-nav-target]');
-  const navShell = document.querySelector('.obsidian-pill-nav');
-  const siteHeader = document.querySelector('.site-header');
-  const sectionIds = ['projects', 'skills', 'notes', 'education'];
-  const timelineContainer = document.getElementById('timeline-container');
-  const eduRail = document.getElementById('education-scroll-rail');
-  const sculpture = document.getElementById('chrome-sculpture-container');
+  const aboutSection = document.getElementById('about');
+  const sectionIds = ['hero', 'about', 'work', 'services', 'contact'];
+  const parallaxEls = Array.from(document.querySelectorAll('.parallax-el'));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const occluderSelector = [
-    '.hero-eyebrow',
-    '.hero-headline',
-    '.hero-summary',
-    '.hero-cta-row',
-    '.hero-metrics',
-    '.eyebrow',
-    '.section-title',
-    '.section-subtitle',
-    '.header-hint',
-    '.filter-bar',
-    '.index-list-meta',
-    '.project-index-row',
-    '.skills-grid',
-    '.note-item',
-    '.timeline-entry'
-  ].join(', ');
 
-  let cachedSurfaces = Array.from(document.querySelectorAll('.section-glass-surface'));
-  let cachedOccluders = Array.from(document.querySelectorAll(occluderSelector));
-  let cachedEduNodes = Array.from(document.querySelectorAll('#education-entries .timeline-node'));
-  let cachedSectionTops = {};
-  let cachedNavBottom = navShell ? navShell.getBoundingClientRect().bottom : 72;
-  let cachedWinH = window.innerHeight;
-  let cachedDocMax = Math.max(0, document.documentElement.scrollHeight - cachedWinH);
-
-  function refreshScrollCaches() {
-    cachedSurfaces = Array.from(document.querySelectorAll('.section-glass-surface'));
-    cachedOccluders = Array.from(document.querySelectorAll(occluderSelector));
-    cachedEduNodes = Array.from(document.querySelectorAll('#education-entries .timeline-node'));
-    cachedWinH = window.innerHeight;
-    cachedDocMax = Math.max(0, document.documentElement.scrollHeight - cachedWinH);
-    cachedNavBottom = navShell ? navShell.getBoundingClientRect().bottom : 72;
-    const tops = {};
-    sectionIds.forEach((id) => {
-      const a = anchorOf(id);
-      if (a) tops[id] = absTop(a);
-    });
-    cachedSectionTops = tops;
-  }
-
-  let activeId = null;
+  let activeId = 'hero';
   let locked = false;
   let lockTimer = null;
   let ticking = false;
-
-  function rectsOverlap(a, b, padY = 4) {
-    return a.bottom > b.top - padY && a.top < b.bottom + padY && a.right > b.left && a.left < b.right;
-  }
-
-  function computeNavContrast(scrollY) {
-    if (!navShell) return { overSurface: false, isOccluding: false };
-    const nr = navShell.getBoundingClientRect();
-    let overSurface = scrollY > 36;
-    if (!overSurface) {
-      for (const surf of cachedSurfaces) {
-        if (rectsOverlap(surf.getBoundingClientRect(), nr, 2)) {
-          overSurface = true;
-          break;
-        }
-      }
-    }
-
-    let isOccluding = false;
-    for (const el of cachedOccluders) {
-      const sec = el.closest('.reveal-section');
-      if (sec && !sec.classList.contains('is-visible') && !sec.classList.contains('is-exiting')) {
-        continue;
-      }
-      const r = el.getBoundingClientRect();
-      if (r.width === 0 || r.height === 0) continue;
-      if (rectsOverlap(r, nr, 5)) {
-        isOccluding = true;
-        break;
-      }
-    }
-
-    return { overSurface, isOccluding };
-  }
-
-  // Layout-based offset (ignores reveal transforms so targets stay pixel-precise)
-  function absTop(el) {
-    let y = 0;
-    let n = el;
-    while (n) {
-      y += n.offsetTop;
-      n = n.offsetParent;
-    }
-    return y;
-  }
-
-  function anchorOf(id) {
-    const sec = document.getElementById(id);
-    return sec ? sec.querySelector('.section-glass-surface') || sec : null;
-  }
-
-  function navBottom() {
-    return navShell ? navShell.getBoundingClientRect().bottom : 72;
-  }
-
-  function scrollTargetY(id) {
-    const anchor = anchorOf(id);
-    if (!anchor) return null;
-    const docMax = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const y = absTop(anchor) - navBottom() - 18;
-    return Math.max(0, Math.min(docMax, Math.round(y)));
-  }
 
   function placePill() {
     if (!navPill || !desktopNav) return;
@@ -292,6 +281,8 @@ function initScrollMechanics() {
     const lRect = link.getBoundingClientRect();
     navPill.style.opacity = '1';
     navPill.style.width = `${lRect.width}px`;
+    navPill.style.height = `${lRect.height}px`;
+    navPill.style.top = `${lRect.top - nRect.top}px`;
     navPill.style.left = `${lRect.left - nRect.left}px`;
   }
 
@@ -302,71 +293,54 @@ function initScrollMechanics() {
     placePill();
   }
 
-  function detectSection() {
-    const y = window.scrollY || document.documentElement.scrollTop;
-    if (cachedDocMax > 0 && y >= cachedDocMax - 6) return sectionIds[sectionIds.length - 1];
-    const line = y + cachedNavBottom + cachedWinH * 0.28;
-    let current = null;
-    sectionIds.forEach((id) => {
-      const top = cachedSectionTops[id];
-      if (typeof top === 'number' && top <= line) current = id;
-    });
-    return current;
-  }
-
-  function releaseLock() {
-    locked = false;
-    clearTimeout(lockTimer);
-    lockTimer = null;
-    updateScrollUI();
-  }
-
-  function lockTo(id) {
-    locked = true;
-    clearTimeout(lockTimer);
-    lockTimer = setTimeout(releaseLock, 900);
-    setActive(id);
-  }
-
-  function applyNavContrast({ overSurface, isOccluding }) {
-    if (!navShell) return;
-    navShell.classList.toggle('is-over-surface', overSurface);
-    navShell.classList.toggle('is-occluding', isOccluding);
-    if (siteHeader) {
-      siteHeader.classList.toggle('is-occluding', isOccluding);
+  function detectSection(scrollY, winH, docMax) {
+    if (docMax > 0 && scrollY >= docMax - 12) return 'contact';
+    const probeY = scrollY + winH * 0.3;
+    let found = 'hero';
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= probeY) {
+        found = id;
+      }
     }
+    return found;
   }
 
   function updateScrollUI() {
-    // Batch all DOM reads before any style/class writes to prevent layout thrashing
     const y = window.scrollY || document.documentElement.scrollTop;
-    const ratio = cachedDocMax > 0 ? Math.min(1, Math.max(0, y / cachedDocMax)) : 0;
-    const contrast = computeNavContrast(y);
-    const foundSection = !locked ? detectSection() : null;
-    const tRect = timelineContainer && eduRail ? timelineContainer.getBoundingClientRect() : null;
+    const winH = window.innerHeight;
+    const docMax = Math.max(0, document.documentElement.scrollHeight - winH);
+    const ratio = docMax > 0 ? Math.min(1, Math.max(0, y / docMax)) : 0;
 
-    if (progressBar) progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
-    applyNavContrast(contrast);
-
-    if (!locked && foundSection !== activeId) {
-      setActive(foundSection);
+    if (progressBar) {
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
 
-    if (sculpture && !reduceMotion) {
-      sculpture.style.setProperty('--pan-y', `${(-Math.min(y, 700) * 0.06).toFixed(1)}px`);
+    if (siteHeader) {
+      siteHeader.classList.toggle('is-scrolled', y > 24);
+      if (aboutSection) {
+        const aRect = aboutSection.getBoundingClientRect();
+        const headerH = siteHeader.offsetHeight || 64;
+        const overLight = aRect.top <= headerH * 0.7 && aRect.bottom >= headerH * 0.5;
+        siteHeader.classList.toggle('is-over-light', overLight);
+      }
     }
 
-    if (tRect && eduRail) {
-      const start = cachedWinH * 0.84;
-      const end = cachedWinH * 0.28;
-      const progress = Math.min(
-        1,
-        Math.max(0, (start - tRect.top) / (start - end + tRect.height * 0.45))
-      );
-      eduRail.style.transform = `scaleY(${progress.toFixed(4)})`;
-      cachedEduNodes.forEach((node, idx) => {
-        node.classList.toggle('is-reached', progress >= (idx === 0 ? 0.08 : 0.56));
-      });
+    if (!locked) {
+      const nextId = detectSection(y, winH, docMax);
+      if (nextId !== activeId) {
+        setActive(nextId);
+      }
+    }
+
+    if (!reduceMotion && parallaxEls.length > 0) {
+      for (const el of parallaxEls) {
+        const speed = parseFloat(el.dataset.parallax || '0');
+        const rect = el.getBoundingClientRect();
+        const centerOffset = rect.top + rect.height / 2 - winH / 2;
+        const offset = Math.max(-42, Math.min(42, centerOffset * speed));
+        el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+      }
     }
   }
 
@@ -375,7 +349,10 @@ function initScrollMechanics() {
     () => {
       if (locked) {
         clearTimeout(lockTimer);
-        lockTimer = setTimeout(releaseLock, 160);
+        lockTimer = setTimeout(() => {
+          locked = false;
+          updateScrollUI();
+        }, 160);
       }
       if (!ticking) {
         ticking = true;
@@ -388,48 +365,44 @@ function initScrollMechanics() {
     { passive: true }
   );
 
-  // User-driven scrolling always cancels a click-lock immediately
-  ['wheel', 'touchstart', 'keydown'].forEach((evt) => {
-    window.addEventListener(
-      evt,
-      () => {
-        if (locked) {
-          locked = false;
-          clearTimeout(lockTimer);
-        }
-      },
-      { passive: true }
-    );
-  });
-
-  // Precise anchor navigation: section card lands just below the floating navbar
+  // Smooth anchor scrolling
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href^="#"]');
     if (!link) return;
     const id = link.getAttribute('href').slice(1);
-    if (id !== 'top' && !sectionIds.includes(id)) return;
+    const target = document.getElementById(id);
+    if (!target) return;
 
     e.preventDefault();
-    const y = id === 'top' ? 0 : scrollTargetY(id);
-    if (y === null) return;
-    lockTo(id === 'top' ? null : id);
-    window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
-    if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, '', id === 'top' ? window.location.pathname + window.location.search : `#${id}`);
+    locked = true;
+    clearTimeout(lockTimer);
+    lockTimer = setTimeout(() => {
+      locked = false;
+      updateScrollUI();
+    }, 850);
+
+    if (sectionIds.includes(id)) {
+      setActive(id);
     }
+
+    const headerOffset = siteHeader ? siteHeader.offsetHeight : 64;
+    const targetTop = id === 'hero' ? 0 : Math.max(0, target.offsetTop - headerOffset + 4);
+    window.scrollTo({ top: targetTop, behavior: reduceMotion ? 'auto' : 'smooth' });
   });
 
-  window.addEventListener('resize', () => {
-    refreshScrollCaches();
-    placePill();
-    updateScrollUI();
-    const activeFilter = document.querySelector('.filter-tab[aria-selected="true"]');
-    if (activeFilter) positionFilterPill(activeFilter);
-  }, { passive: true });
+  window.addEventListener(
+    'resize',
+    () => {
+      placePill();
+      updateScrollUI();
+      const activeFilter = document.querySelector('.filter-tab[aria-selected="true"]');
+      if (activeFilter) positionFilterPill(activeFilter);
+    },
+    { passive: true }
+  );
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
-      refreshScrollCaches();
       placePill();
       updateScrollUI();
       const activeFilter = document.querySelector('.filter-tab[aria-selected="true"]');
@@ -437,114 +410,35 @@ function initScrollMechanics() {
     });
   }
 
-  // Deep-link on load (e.g. /#education) lands precisely as well
-  const initialHash = window.location.hash.slice(1);
-  if (sectionIds.includes(initialHash)) {
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        refreshScrollCaches();
-        const y = scrollTargetY(initialHash);
-        if (y !== null) window.scrollTo({ top: y, behavior: 'auto' });
-      }, 250);
-    });
-  }
-
-  document.addEventListener('transitionend', (e) => {
-    if (e.target.classList && e.target.classList.contains('reveal-section')) {
-      applyNavContrast(computeNavContrast(window.scrollY || document.documentElement.scrollTop));
-    }
-  });
-
-  document.addEventListener('portfolio:layout-changed', () => {
-    requestAnimationFrame(() => {
-      refreshScrollCaches();
-      updateScrollUI();
-    });
-  });
-
-  refreshScrollCaches();
+  setActive('hero');
   updateScrollUI();
 }
 
-function animateHeroMetrics() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const metricEls = document.querySelectorAll('.hero-metrics .metric-value');
-  if (metricEls.length === 0) return;
+/**
+ * Scroll-Triggered Reveal Observer for .reveal-item
+ */
+function initRevealObserver() {
+  const items = document.querySelectorAll('.reveal-item');
+  if (items.length === 0) return;
 
-  const targets = Array.from(metricEls).map((el) => {
-    const raw = (el.dataset.targetText || el.textContent).trim();
-    el.dataset.targetText = raw;
-    const match = raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
-    if (!match) return null;
-    const numStr = match[1];
-    const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
-    return { el, end: parseFloat(numStr), decimals, suffix: match[2], raw };
-  }).filter(Boolean);
-
-  if (targets.length === 0) return;
-
-  const duration = 640;
-  const startTime = performance.now();
-
-  function tick(now) {
-    const p = Math.min(1, (now - startTime) / duration);
-    const eased = 1 - Math.pow(1 - p, 3);
-    for (const t of targets) {
-      if (p >= 1) {
-        t.el.textContent = t.raw;
-      } else {
-        const val = t.end * eased;
-        const formatted = t.decimals > 0 ? val.toFixed(t.decimals) : String(Math.round(val));
-        t.el.textContent = `${formatted}${t.suffix}`;
-      }
-    }
-    if (p < 1) requestAnimationFrame(tick);
-  }
-
-  requestAnimationFrame(tick);
-}
-
-function initSectionReveals() {
-  const sections = document.querySelectorAll('.reveal-section');
-  if (!('IntersectionObserver' in window)) {
-    sections.forEach((s) => s.classList.add('is-visible'));
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach((el) => el.classList.add('is-revealed'));
     return;
   }
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) {
-    sections.forEach((s) => s.classList.add('is-visible'));
-    return;
-  }
-
-  animateHeroMetrics();
 
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        const el = entry.target;
         if (entry.isIntersecting) {
-          const wasVisible = el.classList.contains('is-visible');
-          el.classList.remove('is-exiting');
-          el.classList.add('is-visible');
-          if (!wasVisible && el.classList.contains('hero-section')) {
-            animateHeroMetrics();
-          }
-        } else {
-          const exitDir = entry.boundingClientRect.top < 0 ? 'up' : 'down';
-          el.dataset.exit = exitDir;
-          el.classList.remove('is-visible');
-          el.classList.add('is-exiting');
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
         }
       });
     },
-    {
-      threshold: 0.01,
-      rootMargin: '-8% 0px -8% 0px'
-    }
+    { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }
   );
 
-  sections.forEach((s) => observer.observe(s));
+  items.forEach((el) => observer.observe(el));
 }
 
 function initMobileMenu() {
@@ -603,22 +497,22 @@ function selectSkill(skillName) {
 
   activeSkillFilter = skillName;
   pills.forEach((pill) => {
-    pill.classList.toggle('skill-pill-active', pill.getAttribute('data-skill') === skillName);
+    const match = pill.getAttribute('data-skill') === skillName;
+    pill.classList.toggle('is-selected', match);
+    pill.classList.toggle('skill-pill-active', match);
   });
 
   renderSkillLinkedProjects(skillName);
   if (drawer) drawer.classList.add('open');
-  document.dispatchEvent(new CustomEvent('portfolio:layout-changed'));
 }
 
 function clearSelectedSkill() {
   activeSkillFilter = null;
   const drawer = document.getElementById('skill-linked-drawer');
   document.querySelectorAll('.skill-pill').forEach((pill) => {
-    pill.classList.remove('skill-pill-active');
+    pill.classList.remove('is-selected', 'skill-pill-active');
   });
   if (drawer) drawer.classList.remove('open');
-  document.dispatchEvent(new CustomEvent('portfolio:layout-changed'));
 }
 
 function toggleNote(idx) {
@@ -636,12 +530,47 @@ function toggleNote(idx) {
   if (trigger) {
     trigger.setAttribute('aria-expanded', String(!isOpen));
   }
-  document.dispatchEvent(new CustomEvent('portfolio:layout-changed'));
 }
 
 /**
- * Interactive Liquid Purple-Chrome Metaball/Ribbon Sculpture (Hero Canvas)
- * Reacts to pointer position, pointer velocity, and click/tap shockwave ripples.
+ * Contact Form Handler (Validation + Toast + Mailto Draft)
+ */
+function initContactForm(onCopyText) {
+  const form = document.getElementById('contact-form');
+  const statusEl = document.getElementById('contact-form-status');
+  if (!form) return;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const project = String(data.get('project') || '').trim();
+    const scope = String(data.get('scope') || '').trim();
+    const details = String(data.get('details') || '').trim();
+
+    if (!name || !email || !project || !details) {
+      if (statusEl) statusEl.textContent = 'Please complete all required fields (*)';
+      return;
+    }
+
+    const summaryText = `Project Inquiry: ${project} (${scope}) from ${name} <${email}>\n\n${details}`;
+    if (onCopyText) {
+      onCopyText(summaryText, 'Inquiry copied & ready to email');
+    }
+    if (statusEl) {
+      statusEl.textContent = `Prepared for ${name} — opening mail client...`;
+    }
+
+    const subject = encodeURIComponent(`[Portfolio Inquiry] ${project} — ${name}`);
+    const body = encodeURIComponent(`From: ${name} (${email})\nScope: ${scope}\n\n${details}`);
+    window.location.href = `mailto:josh.corpuz@ciit.edu.ph?subject=${subject}&body=${body}`;
+    form.reset();
+  });
+}
+
+/**
+ * Interactive Liquid Purple-Chrome Metaball/Ribbon Sculpture (Inside Crosshair Stage)
  */
 function initLiquidChromeSculpture() {
   const container = document.getElementById('chrome-sculpture-container');
@@ -653,7 +582,7 @@ function initLiquidChromeSculpture() {
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isCoarse = window.matchMedia('(pointer: coarse)').matches;
-  const slices = isCoarse ? 24 : 44;
+  const slices = isCoarse ? 22 : 40;
   let containerWidth = 0;
   let containerHeight = 0;
   let canvasWidth = 0;
@@ -663,9 +592,7 @@ function initLiquidChromeSculpture() {
   let dpr = Math.min(window.devicePixelRatio || 1, isCoarse ? 1 : 1.5);
   let inViewport = true;
   let rafId = null;
-  let lastTouchTime = 0;
 
-  // Pre-render quantized chrome disc sprites & radial bloom once (zero per-frame gradient/path tessellation)
   const GRAD_BUCKETS = 13;
   const SPRITE_SIZE = 64;
   const SPRITE_HALF = SPRITE_SIZE / 2;
@@ -692,7 +619,7 @@ function initLiquidChromeSculpture() {
     octx.fill();
     if (!isCoarse) {
       octx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
-      octx.lineWidth = 1.35;
+      octx.lineWidth = 1.3;
       octx.stroke();
     }
     return off;
@@ -705,17 +632,17 @@ function initLiquidChromeSculpture() {
   bloomSprite.height = BLOOM_SIZE;
   const bctx = bloomSprite.getContext('2d');
   const bg = bctx.createRadialGradient(BLOOM_HALF, BLOOM_HALF, 4, BLOOM_HALF, BLOOM_HALF, BLOOM_HALF);
-  bg.addColorStop(0, 'rgba(243, 232, 255, 0.5)');
-  bg.addColorStop(0.45, 'rgba(192, 132, 252, 0.26)');
-  bg.addColorStop(1, 'rgba(27, 15, 51, 0)');
+  bg.addColorStop(0, 'rgba(243, 232, 255, 0.45)');
+  bg.addColorStop(0.45, 'rgba(192, 132, 252, 0.24)');
+  bg.addColorStop(1, 'rgba(20, 7, 40, 0)');
   bctx.fillStyle = bg;
   bctx.fillRect(0, 0, BLOOM_SIZE, BLOOM_SIZE);
 
   const pointer = {
-    x: 0.3,
-    y: -0.3,
-    targetX: 0.3,
-    targetY: -0.3,
+    x: 0.25,
+    y: -0.25,
+    targetX: 0.25,
+    targetY: -0.25,
     lastClientX: null,
     lastClientY: null,
     velocity: 0,
@@ -748,9 +675,7 @@ function initLiquidChromeSculpture() {
     pointer.targetY = Math.max(-1, Math.min(1, ny));
 
     if (pointer.lastClientX !== null && pointer.lastClientY !== null) {
-      const dx = clientX - pointer.lastClientX;
-      const dy = clientY - pointer.lastClientY;
-      const speed = Math.min(36, Math.hypot(dx, dy));
+      const speed = Math.min(36, Math.hypot(clientX - pointer.lastClientX, clientY - pointer.lastClientY));
       pointer.velocity = Math.min(1.6, pointer.velocity + speed * 0.025);
     }
     pointer.lastClientX = clientX;
@@ -771,71 +696,20 @@ function initLiquidChromeSculpture() {
 
   container.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY));
   container.addEventListener('mouseleave', () => {
-    pointer.targetX = 0.3;
-    pointer.targetY = -0.3;
+    pointer.targetX = 0.25;
+    pointer.targetY = -0.25;
     pointer.lastClientX = null;
     pointer.lastClientY = null;
   });
-  container.addEventListener('click', (e) => {
-    if (performance.now() - lastTouchTime < 450) return;
-    spawnShockwave(e.clientX, e.clientY);
-  });
-  container.addEventListener(
-    'touchstart',
-    (e) => {
-      lastTouchTime = performance.now();
-      refreshRects();
-      if (e.touches && e.touches[0]) {
-        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-        spawnShockwave(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    },
-    { passive: true }
-  );
-  container.addEventListener(
-    'touchmove',
-    (e) => {
-      lastTouchTime = performance.now();
-      if (e.touches && e.touches[0]) {
-        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    },
-    { passive: true }
-  );
+  container.addEventListener('click', (e) => spawnShockwave(e.clientX, e.clientY));
 
-  let scrollRectRaf = null;
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!inViewport || scrollRectRaf) return;
-      scrollRectRaf = requestAnimationFrame(() => {
-        scrollRectRaf = null;
-        refreshRects();
-      });
-    },
-    { passive: true }
-  );
   window.addEventListener('resize', resizeCanvas, { passive: true });
-  window.addEventListener(
-    'orientationchange',
-    () => {
-      requestAnimationFrame(resizeCanvas);
-      setTimeout(resizeCanvas, 180);
-    },
-    { passive: true }
-  );
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', resizeCanvas, { passive: true });
-  }
   if ('ResizeObserver' in window) {
-    const ro = new ResizeObserver(() => resizeCanvas());
-    ro.observe(container);
-    ro.observe(canvas);
+    new ResizeObserver(() => resizeCanvas()).observe(container);
   }
   resizeCanvas();
 
   let time = 0;
-  const lerpRate = isCoarse ? 0.16 : 0.09;
   function animate() {
     rafId = null;
     if (!inViewport || document.hidden || document.body.classList.contains('modal-open')) return;
@@ -843,26 +717,19 @@ function initLiquidChromeSculpture() {
     if (!prefersReducedMotion) {
       time += 0.012 + pointer.velocity * 0.012;
     }
-    pointer.x += (pointer.targetX - pointer.x) * lerpRate;
-    pointer.y += (pointer.targetY - pointer.y) * lerpRate;
+    pointer.x += (pointer.targetX - pointer.x) * 0.09;
+    pointer.y += (pointer.targetY - pointer.y) * 0.09;
     pointer.velocity *= 0.93;
 
     ctx.clearRect(0, 0, canvasWidth, canvasHeight);
 
-    const cx = canvasWidth * 0.5 + pointer.x * 14;
-    const cy = canvasHeight * 0.5 + pointer.y * 14;
-    const scale = Math.min(containerWidth, containerHeight) * 0.29;
-    const maxBloomR = Math.min(canvasWidth, canvasHeight) * 0.46;
-    const bloomR = Math.min(maxBloomR, scale * (1.42 + pointer.velocity * 0.14));
+    const cx = canvasWidth * 0.5 + pointer.x * 12;
+    const cy = canvasHeight * 0.5 + pointer.y * 12;
+    const scale = Math.min(containerWidth, containerHeight) * 0.28;
+    const bloomR = Math.min(canvasWidth * 0.45, scale * (1.42 + pointer.velocity * 0.14));
 
     ctx.globalAlpha = Math.min(1, 0.78 + pointer.velocity * 0.22);
-    ctx.drawImage(
-      bloomSprite,
-      cx + pointer.x * 16 - bloomR,
-      cy + pointer.y * 16 - bloomR,
-      bloomR * 2,
-      bloomR * 2
-    );
+    ctx.drawImage(bloomSprite, cx + pointer.x * 14 - bloomR, cy + pointer.y * 14 - bloomR, bloomR * 2, bloomR * 2);
     ctx.globalAlpha = 1;
 
     let rippleDeform = 0;
@@ -871,60 +738,33 @@ function initLiquidChromeSculpture() {
       rip.radius += 7.5;
       rip.alpha *= 0.945;
       rippleDeform += rip.alpha * Math.sin(rip.radius * 0.06);
-      if (rip.radius >= rip.maxRadius || rip.alpha < 0.02) {
-        ripples.splice(r, 1);
-      }
+      if (rip.radius >= rip.maxRadius || rip.alpha < 0.02) ripples.splice(r, 1);
     }
-
-    const strokeStyle = !isCoarse ? `rgba(244, 243, 248, ${0.15 + pointer.velocity * 0.12})` : null;
 
     for (let i = 0; i < slices; i++) {
       const u = (i / slices) * Math.PI * 2;
       const phase = u + time * 0.52;
       const velStretch = 1 + pointer.velocity * 0.14 + rippleDeform * 0.08;
 
-      const px =
-        cx +
-        Math.cos(phase) * scale * 0.78 * velStretch +
-        Math.sin(phase * 2.0 - time * 0.7) * scale * 0.26;
-      const py =
-        cy +
-        Math.sin(phase * 1.0) * scale * 0.68 +
-        Math.cos(phase * 3.0 + time * 0.5) * scale * 0.17;
+      const px = cx + Math.cos(phase) * scale * 0.78 * velStretch + Math.sin(phase * 2.0 - time * 0.7) * scale * 0.25;
+      const py = cy + Math.sin(phase) * scale * 0.66 + Math.cos(phase * 3.0 + time * 0.5) * scale * 0.16;
 
       const nextPhase = phase + 0.06;
-      const nx =
-        cx +
-        Math.cos(nextPhase) * scale * 0.78 * velStretch +
-        Math.sin(nextPhase * 2.0 - time * 0.7) * scale * 0.26;
-      const ny =
-        cy +
-        Math.sin(nextPhase * 1.0) * scale * 0.68 +
-        Math.cos(nextPhase * 3.0 + time * 0.5) * scale * 0.17;
+      const nx = cx + Math.cos(nextPhase) * scale * 0.78 * velStretch + Math.sin(nextPhase * 2.0 - time * 0.7) * scale * 0.25;
+      const ny = cy + Math.sin(nextPhase) * scale * 0.66 + Math.cos(nextPhase * 3.0 + time * 0.5) * scale * 0.16;
 
       const angle = Math.atan2(ny - py, nx - px) + Math.sin(phase * 2.0 + time) * 0.56;
-      const ribbonWidth =
-        scale * (0.44 + 0.18 * Math.sin(phase * 3.0 - time * 0.8) + pointer.velocity * 0.06);
-      const ribbonThickness = scale * ((isCoarse ? 0.165 : 0.14) + Math.abs(rippleDeform) * 0.025);
+      const ribbonWidth = scale * (0.42 + 0.18 * Math.sin(phase * 3.0 - time * 0.8) + pointer.velocity * 0.06);
+      const ribbonThickness = scale * ((isCoarse ? 0.16 : 0.14) + Math.abs(rippleDeform) * 0.025);
 
-      const lightOffset =
-        pointer.x * ribbonWidth * 0.48 + Math.sin(phase * 2 + pointer.y * 2) * ribbonWidth * 0.22;
+      const lightOffset = pointer.x * ribbonWidth * 0.48 + Math.sin(phase * 2 + pointer.y * 2) * ribbonWidth * 0.22;
       const specPos = Math.max(0.2, Math.min(0.8, 0.5 + lightOffset / (ribbonWidth * 2.2)));
-      const bucket = Math.min(
-        GRAD_BUCKETS - 1,
-        Math.max(0, Math.round(((specPos - 0.2) / 0.6) * (GRAD_BUCKETS - 1)))
-      );
+      const bucket = Math.min(GRAD_BUCKETS - 1, Math.max(0, Math.round(((specPos - 0.2) / 0.6) * (GRAD_BUCKETS - 1))));
 
       ctx.save();
       ctx.translate(px, py);
       ctx.rotate(angle);
-      ctx.drawImage(
-        discSprites[bucket],
-        -ribbonWidth,
-        -ribbonThickness,
-        ribbonWidth * 2,
-        ribbonThickness * 2
-      );
+      ctx.drawImage(discSprites[bucket], -ribbonWidth, -ribbonThickness, ribbonWidth * 2, ribbonThickness * 2);
       ctx.restore();
     }
 
@@ -935,16 +775,9 @@ function initLiquidChromeSculpture() {
       ctx.strokeStyle = `rgba(243, 232, 255, ${rip.alpha * 0.8})`;
       ctx.lineWidth = 1.8;
       ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(rip.x, rip.y, Math.max(1, rip.radius * 0.72), 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(255, 255, 255, ${rip.alpha * 0.58})`;
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
       ctx.restore();
     });
 
-    rafId = null;
     if (!prefersReducedMotion && inViewport && !document.hidden && !document.body.classList.contains('modal-open')) {
       rafId = requestAnimationFrame(animate);
     }
@@ -957,7 +790,7 @@ function initLiquidChromeSculpture() {
   }
 
   if ('IntersectionObserver' in window) {
-    const visObserver = new IntersectionObserver(
+    new IntersectionObserver(
       (entries) => {
         inViewport = entries[0] ? entries[0].isIntersecting : true;
         if (inViewport) startSculpture();
@@ -967,39 +800,23 @@ function initLiquidChromeSculpture() {
         }
       },
       { rootMargin: '120px 0px' }
-    );
-    visObserver.observe(container);
-  }
-
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) startSculpture();
-  });
-
-  if (typeof MutationObserver !== 'undefined') {
-    const modalObserver = new MutationObserver(() => {
-      if (document.body.classList.contains('modal-open') && rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      } else {
-        startSculpture();
-      }
-    });
-    modalObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    ).observe(container);
   }
 
   animate();
 }
 
 export function initInteractions({ onOpenProject, onOpenCv, onCopyText }) {
+  initHeroRadarTracking();
   bindRowSpotlights();
   initMagneticButtons();
   initCursorAmbientGlow();
   initLiquidChromeSculpture();
   initScrollMechanics();
-  initSectionReveals();
+  initRevealObserver();
   initMobileMenu();
+  initContactForm(onCopyText);
 
-  // Position initial active filter pill after fonts/layout settle
   const initialActiveTab = document.querySelector('.filter-tab[aria-selected="true"]');
   if (initialActiveTab) {
     requestAnimationFrame(() => positionFilterPill(initialActiveTab));
@@ -1011,7 +828,6 @@ export function initInteractions({ onOpenProject, onOpenCv, onCopyText }) {
     }
   }
 
-  // Category filter tab switching (event delegation) + portrait/mobile dropdown sync
   const filterBar = document.getElementById('project-filters');
   if (filterBar) {
     function applyCategoryFilter(category) {
@@ -1029,7 +845,6 @@ export function initInteractions({ onOpenProject, onOpenCv, onCopyText }) {
       if (activeTab) positionFilterPill(activeTab);
       renderProjects(category);
       bindRowSpotlights();
-      document.dispatchEvent(new CustomEvent('portfolio:layout-changed'));
     }
 
     filterBar.addEventListener('click', (e) => {
@@ -1045,9 +860,7 @@ export function initInteractions({ onOpenProject, onOpenCv, onCopyText }) {
     });
   }
 
-  // Global delegated click handling for project rows, previews, skills, notes, CV & copy
   document.addEventListener('click', (e) => {
-    // 1. Direct "Preview Available" badge or Hero Studio preview button
     const previewTrigger = e.target.closest('[data-open-preview]');
     if (previewTrigger) {
       e.stopPropagation();
@@ -1056,11 +869,9 @@ export function initInteractions({ onOpenProject, onOpenCv, onCopyText }) {
       return;
     }
 
-    // 2. Prevent row open when clicking direct GitHub anchor
     const directAnchor = e.target.closest('[data-stop-row] a');
     if (directAnchor) return;
 
-    // 3. Project index row, Details button, or linked skill row
     const projectTrigger = e.target.closest('[data-open-project]');
     if (projectTrigger) {
       const idx = projectTrigger.getAttribute('data-open-project');
@@ -1068,33 +879,28 @@ export function initInteractions({ onOpenProject, onOpenCv, onCopyText }) {
       return;
     }
 
-    // 4. Technical Skill pill click
     const skillPill = e.target.closest('[data-skill]');
     if (skillPill) {
       selectSkill(skillPill.getAttribute('data-skill'));
       return;
     }
 
-    // 5. Clear selected skill drawer
     if (e.target.closest('#clear-skill-btn')) {
       clearSelectedSkill();
       return;
     }
 
-    // 6. Build Notes accordion toggle
     const noteBtn = e.target.closest('[data-note-toggle]');
     if (noteBtn) {
       toggleNote(noteBtn.getAttribute('data-note-toggle'));
       return;
     }
 
-    // 7. Open Print-Ready CV modal
     if (e.target.closest('[data-open-cv]')) {
       if (onOpenCv) onOpenCv();
       return;
     }
 
-    // 8. Copy email/text buttons
     const copyBtn = e.target.closest('[data-copy-text]');
     if (copyBtn) {
       const value = copyBtn.getAttribute('data-copy-text');
@@ -1103,9 +909,14 @@ export function initInteractions({ onOpenProject, onOpenCv, onCopyText }) {
     }
   });
 
-  // Keyboard support for accessible role="button" project rows
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
+    const previewCard = e.target.closest('[role="button"][data-open-preview]');
+    if (previewCard && e.target === previewCard) {
+      e.preventDefault();
+      if (onOpenProject) onOpenProject(previewCard.getAttribute('data-open-preview'), 'preview');
+      return;
+    }
     const row = e.target.closest('[role="button"][data-open-project]');
     if (row && e.target === row) {
       e.preventDefault();
