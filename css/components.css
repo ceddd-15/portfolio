@@ -1418,10 +1418,6 @@
   min-width: 0;
 }
 
-.timeline-col-spaced {
-  justify-content: space-between;
-}
-
 .timeline-col-label {
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -1545,13 +1541,6 @@
   gap: 0.45rem;
   font-size: 0.9rem;
   color: var(--ink-secondary);
-}
-
-.cv-callout-bar {
-  padding-top: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
 }
 
 /* --------------------------------------------------------------------------
@@ -2636,16 +2625,6 @@
 @media (max-width: 639px) {
   .index-list-meta span:last-child {
     display: none;
-  }
-
-  .cv-callout-bar {
-    justify-content: stretch;
-  }
-
-  .cv-callout-bar .btn-chrome-solid {
-    width: 100%;
-    justify-content: center;
-    padding: 0.62rem 1.1rem;
   }
 
   .footer-links {
