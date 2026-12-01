@@ -74,10 +74,10 @@
   padding: 1px;
   background: linear-gradient(
     115deg,
-    transparent 20%,
-    rgba(233, 213, 255, 0.45) 48%,
-    rgba(168, 85, 247, 0.55) 56%,
-    transparent 80%
+    transparent 18%,
+    rgba(255, 255, 255, 0.78) 46%,
+    rgba(233, 213, 255, 0.8) 54%,
+    transparent 82%
   );
   background-size: 220% 220%;
   background-position: 0% 50%;
@@ -391,7 +391,7 @@
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  background: linear-gradient(105deg, transparent 32%, rgba(233, 213, 255, 0.11) 50%, transparent 68%);
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
   transform: translate3d(-100%, 0, 0);
 }
 

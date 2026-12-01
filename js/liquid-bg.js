@@ -108,34 +108,34 @@ const FRAGMENT_SHADER_SRC = `
     float specSharp2 = pow(ndh2, 96.0);
     float specRim3   = pow(ndh3, 34.0);
 
-    // Exact reference color ramp: void black -> deep velvet -> #5b21b6 -> #9333ea -> #e9d5ff -> #ffffff
-    vec3 voidBlack    = vec3(0.019, 0.018, 0.028); // #050507
-    vec3 velvetAbyss  = vec3(0.082, 0.024, 0.165);
-    vec3 midViolet    = vec3(0.357, 0.129, 0.714); // #5b21b6
-    vec3 electricPurp = vec3(0.576, 0.200, 0.918); // #9333ea
-    vec3 lavenderSpec = vec3(0.914, 0.835, 1.000); // #e9d5ff
+    // Lighter luminous purple silk ramp with high-contrast liquid-chrome crests
+    vec3 voidBlack    = vec3(0.118, 0.062, 0.220); // #1e1038
+    vec3 velvetAbyss  = vec3(0.245, 0.130, 0.440); // #3e2170
+    vec3 midViolet    = vec3(0.515, 0.295, 0.875); // #834bdf
+    vec3 electricPurp = vec3(0.715, 0.485, 0.985); // #b67cfb
+    vec3 lavenderSpec = vec3(0.940, 0.885, 1.000); // #f0e2ff
     vec3 chromeWhite  = vec3(1.000, 0.996, 1.000); // #ffffff
 
-    float valleyMask = smoothstep(-0.78, 0.32, hC);
-    vec3 col = mix(voidBlack, velvetAbyss, valleyMask * 0.58);
+    float valleyMask = smoothstep(-0.75, 0.35, hC);
+    vec3 col = mix(voidBlack, velvetAbyss, valleyMask * 0.78);
 
-    // Rich electric purple satin sheen along fold walls
-    col += midViolet * (envRibbon1 * 0.62 + envRibbon2 * 0.48 + specMid1 * 0.65 + fresnel * 0.52);
-    col += electricPurp * (specMid1 * 0.55 + specMid2 * 0.45 + specRim3 * 0.48 + envRibbon1 * fresnel * 0.55);
+    // Rich luminous lilac-purple satin sheen along fold walls
+    col += midViolet * (envRibbon1 * 0.68 + envRibbon2 * 0.54 + specMid1 * 0.68 + fresnel * 0.58);
+    col += electricPurp * (specMid1 * 0.58 + specMid2 * 0.48 + specRim3 * 0.52 + envRibbon1 * fresnel * 0.6);
 
-    // Crisp lavender-white & pure white metallic chrome highlights along silk crests
-    col += lavenderSpec * (envCore * 0.72 + specSharp1 * 0.9 + specSharp2 * 0.68);
-    col += chromeWhite * (pow(max(envCore, 1e-4), 1.8) * 0.62 + pow(max(specSharp1, 1e-4), 1.8) * 0.85 + pow(max(specSharp2, 1e-4), 2.0) * 0.5);
+    // Crisp icy-lavender & pure mirror-white chrome highlights along silk crests
+    col += lavenderSpec * (envCore * 0.82 + specSharp1 * 0.95 + specSharp2 * 0.76);
+    col += chromeWhite * (pow(max(envCore, 1e-4), 1.65) * 0.78 + pow(max(specSharp1, 1e-4), 1.65) * 0.98 + pow(max(specSharp2, 1e-4), 1.8) * 0.62);
 
-    // Deep velvet-black troughs between folds for high-contrast metallic sheen
-    col *= mix(0.22, 1.0, smoothstep(-0.92, 0.08, hC));
+    // Soft twilight-purple troughs keeping depth without crushing to black
+    col *= mix(0.48, 1.0, smoothstep(-0.92, 0.08, hC));
 
     // Gentle framing vignette
-    float vig = 1.0 - smoothstep(0.7, 1.85, length(p * vec2(0.72, 0.88)));
-    col *= mix(0.58, 1.0, vig);
+    float vig = 1.0 - smoothstep(0.75, 1.9, length(p * vec2(0.72, 0.88)));
+    col *= mix(0.76, 1.0, vig);
 
-    // Filmic highlight roll-off keeping crisp specular whites
-    col = col / (col + vec3(0.54)) * 1.28;
+    // Filmic highlight roll-off keeping luminous lighter purple & crisp specular whites
+    col = col / (col + vec3(0.52)) * 1.32;
     col = clamp(col, voidBlack, chromeWhite);
 
     gl_FragColor = vec4(col, 1.0);
@@ -180,23 +180,23 @@ const MOBILE_FRAGMENT_SHADER_SRC = `
     float specSharp = pow(max(0.5 + 0.5 * slope, 1e-3), 28.0);
     float rimGlow = exp(-mr2 * 2.2) * 0.22;
 
-    vec3 voidBlack    = vec3(0.019, 0.018, 0.028);
-    vec3 velvetAbyss  = vec3(0.082, 0.024, 0.165);
-    vec3 midViolet    = vec3(0.357, 0.129, 0.714);
-    vec3 electricPurp = vec3(0.576, 0.200, 0.918);
-    vec3 lavenderSpec = vec3(0.914, 0.835, 1.000);
+    vec3 voidBlack    = vec3(0.118, 0.062, 0.220);
+    vec3 velvetAbyss  = vec3(0.245, 0.130, 0.440);
+    vec3 midViolet    = vec3(0.515, 0.295, 0.875);
+    vec3 electricPurp = vec3(0.715, 0.485, 0.985);
+    vec3 lavenderSpec = vec3(0.940, 0.885, 1.000);
     vec3 chromeWhite  = vec3(1.000, 0.996, 1.000);
 
-    vec3 col = mix(voidBlack, velvetAbyss, smoothstep(-0.8, 0.35, foldA * 0.7 + foldB * 0.3) * 0.65);
-    col += midViolet * (specSoft * 0.78 + crest * 0.38 + rimGlow);
-    col += electricPurp * (specSoft * 0.52 + specSharp * 0.65);
-    col += lavenderSpec * (specSharp * 0.85 + crest * 0.18);
-    col += chromeWhite * (specSharp * specSharp * 0.62);
-    col *= mix(0.26, 1.0, smoothstep(-0.9, 0.12, foldA * 0.7 + foldB * 0.3));
+    vec3 col = mix(voidBlack, velvetAbyss, smoothstep(-0.8, 0.35, foldA * 0.7 + foldB * 0.3) * 0.8);
+    col += midViolet * (specSoft * 0.82 + crest * 0.42 + rimGlow);
+    col += electricPurp * (specSoft * 0.58 + specSharp * 0.72);
+    col += lavenderSpec * (specSharp * 0.92 + crest * 0.22);
+    col += chromeWhite * (specSharp * specSharp * 0.78);
+    col *= mix(0.5, 1.0, smoothstep(-0.9, 0.12, foldA * 0.7 + foldB * 0.3));
 
-    float vig = 1.0 - smoothstep(0.7, 1.85, length(p * vec2(0.72, 0.88)));
-    col *= mix(0.58, 1.0, vig);
-    col = clamp(col / (col + vec3(0.55)) * 1.26, voidBlack, chromeWhite);
+    float vig = 1.0 - smoothstep(0.75, 1.9, length(p * vec2(0.72, 0.88)));
+    col *= mix(0.76, 1.0, vig);
+    col = clamp(col / (col + vec3(0.52)) * 1.30, voidBlack, chromeWhite);
 
     gl_FragColor = vec4(col, 1.0);
   }
@@ -432,7 +432,7 @@ function startCanvas2DFallback(canvas, prefersReducedMotion) {
     mouse.y += (mouse.targetY - mouse.y) * 0.09;
     if (!prefersReducedMotion) t += 0.008;
 
-    ctx.fillStyle = '#050507';
+    ctx.fillStyle = '#1b0f33';
     ctx.fillRect(0, 0, width, height);
 
     const bands = 7;
@@ -458,14 +458,14 @@ function startCanvas2DFallback(canvas, prefersReducedMotion) {
 
       const specX = width * (0.2 + mouse.x * 0.55);
       const grad = ctx.createLinearGradient(specX - 240, baseY - 120, specX + 260, baseY + 240);
-      grad.addColorStop(0, '#050507');
-      grad.addColorStop(0.28, '#2e1065');
-      grad.addColorStop(0.45, '#5b21b6');
-      grad.addColorStop(0.54, '#9333ea');
-      grad.addColorStop(0.61, '#e9d5ff');
+      grad.addColorStop(0, '#1e1038');
+      grad.addColorStop(0.28, '#4c1d95');
+      grad.addColorStop(0.45, '#8b5cf6');
+      grad.addColorStop(0.54, '#c084fc');
+      grad.addColorStop(0.61, '#f3e8ff');
       grad.addColorStop(0.67, '#ffffff');
-      grad.addColorStop(0.75, '#5b21b6');
-      grad.addColorStop(1, '#050507');
+      grad.addColorStop(0.75, '#7c3aed');
+      grad.addColorStop(1, '#1e1038');
 
       ctx.globalAlpha = 0.55;
       ctx.fillStyle = grad;

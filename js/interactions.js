@@ -677,21 +677,22 @@ function initLiquidChromeSculpture() {
     const octx = off.getContext('2d');
     const specPos = 0.2 + (b / (GRAD_BUCKETS - 1)) * 0.6;
     const g = octx.createLinearGradient(0, 0, SPRITE_SIZE, SPRITE_SIZE);
-    g.addColorStop(0, '#07050c');
-    g.addColorStop(Math.max(0.05, specPos - 0.24), '#3b0764');
-    g.addColorStop(Math.max(0.08, specPos - 0.1), '#a855f7');
-    g.addColorStop(Math.max(0.1, specPos - 0.04), '#e879f9');
+    g.addColorStop(0, '#1e0e3a');
+    g.addColorStop(Math.max(0.05, specPos - 0.22), '#5b21b6');
+    g.addColorStop(Math.max(0.08, specPos - 0.1), '#c084fc');
+    g.addColorStop(Math.max(0.1, specPos - 0.045), '#f5e8ff');
     g.addColorStop(specPos, '#ffffff');
-    g.addColorStop(Math.min(0.92, specPos + 0.09), '#c084fc');
-    g.addColorStop(Math.min(0.96, specPos + 0.25), '#581c87');
-    g.addColorStop(1, '#090710');
+    g.addColorStop(Math.min(0.92, specPos + 0.065), '#f3e8ff');
+    g.addColorStop(Math.min(0.95, specPos + 0.14), '#a855f7');
+    g.addColorStop(Math.min(0.98, specPos + 0.26), '#4c1d95');
+    g.addColorStop(1, '#241245');
     octx.fillStyle = g;
     octx.beginPath();
     octx.arc(SPRITE_HALF, SPRITE_HALF, SPRITE_R, 0, Math.PI * 2);
     octx.fill();
     if (!isCoarse) {
-      octx.strokeStyle = 'rgba(216, 180, 254, 0.24)';
-      octx.lineWidth = 1.25;
+      octx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      octx.lineWidth = 1.35;
       octx.stroke();
     }
     return off;
@@ -704,9 +705,9 @@ function initLiquidChromeSculpture() {
   bloomSprite.height = BLOOM_SIZE;
   const bctx = bloomSprite.getContext('2d');
   const bg = bctx.createRadialGradient(BLOOM_HALF, BLOOM_HALF, 4, BLOOM_HALF, BLOOM_HALF, BLOOM_HALF);
-  bg.addColorStop(0, 'rgba(192, 132, 252, 0.34)');
-  bg.addColorStop(0.45, 'rgba(126, 34, 206, 0.18)');
-  bg.addColorStop(1, 'rgba(5, 5, 7, 0)');
+  bg.addColorStop(0, 'rgba(243, 232, 255, 0.5)');
+  bg.addColorStop(0.45, 'rgba(192, 132, 252, 0.26)');
+  bg.addColorStop(1, 'rgba(27, 15, 51, 0)');
   bctx.fillStyle = bg;
   bctx.fillRect(0, 0, BLOOM_SIZE, BLOOM_SIZE);
 
@@ -931,14 +932,14 @@ function initLiquidChromeSculpture() {
       ctx.save();
       ctx.beginPath();
       ctx.arc(rip.x, rip.y, rip.radius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(192, 132, 252, ${rip.alpha * 0.65})`;
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = `rgba(243, 232, 255, ${rip.alpha * 0.8})`;
+      ctx.lineWidth = 1.8;
       ctx.stroke();
 
       ctx.beginPath();
       ctx.arc(rip.x, rip.y, Math.max(1, rip.radius * 0.72), 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(244, 243, 248, ${rip.alpha * 0.35})`;
-      ctx.lineWidth = 0.9;
+      ctx.strokeStyle = `rgba(255, 255, 255, ${rip.alpha * 0.58})`;
+      ctx.lineWidth = 1.1;
       ctx.stroke();
       ctx.restore();
     });

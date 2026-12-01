@@ -79,7 +79,7 @@ img {
   display: block;
 }
 
-/* Custom Dark Obsidian Scrollbars */
+/* Custom Lighter Purple Scrollbars */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -90,12 +90,12 @@ img {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(183, 174, 201, 0.22);
+  background: rgba(233, 213, 255, 0.3);
   border-radius: var(--radius-pill);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(168, 85, 247, 0.58);
+  background: rgba(243, 232, 255, 0.68);
 }
 
 /* Full-Viewport Procedural Liquid Chrome Canvas & Readability Veil */
@@ -115,21 +115,21 @@ img {
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(115% 85% at 24% 36%, rgba(5, 5, 7, 0.52) 0%, rgba(5, 5, 7, 0.28) 54%, rgba(5, 5, 7, 0.62) 100%),
-    linear-gradient(180deg, rgba(5, 5, 7, 0.24) 0%, rgba(5, 5, 7, 0.36) 50%, rgba(5, 5, 7, 0.62) 100%);
+    radial-gradient(115% 85% at 24% 36%, rgba(27, 15, 51, 0.34) 0%, rgba(36, 20, 68, 0.14) 54%, rgba(24, 12, 46, 0.42) 100%),
+    linear-gradient(180deg, rgba(29, 16, 56, 0.12) 0%, rgba(27, 15, 51, 0.22) 50%, rgba(22, 11, 44, 0.44) 100%);
 }
 
 #cursor-ambient-glow {
   position: fixed;
   top: 0;
   left: 0;
-  width: 32rem;
-  height: 32rem;
+  width: 34rem;
+  height: 34rem;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(192, 132, 252, 0.1) 0%,
-    rgba(147, 51, 234, 0.04) 40%,
+    rgba(243, 232, 255, 0.15) 0%,
+    rgba(192, 132, 252, 0.08) 40%,
     transparent 70%
   );
   pointer-events: none;
@@ -177,14 +177,15 @@ img {
   overflow-x: clip;
 }
 
-/* Subtle Translucent Obsidian Reading Sheet for Crisp Legibility Over Liquid Silk */
+/* Subtle Translucent Light-Purple Glass Sheet for Crisp Legibility Over Liquid Silk */
 .section-glass-surface {
   position: relative;
   overflow: hidden;
   background: linear-gradient(
-    180deg,
-    rgba(9, 7, 16, 0.84) 0%,
-    rgba(7, 6, 12, 0.76) 100%
+    165deg,
+    rgba(50, 28, 94, 0.76) 0%,
+    rgba(35, 19, 68, 0.72) 55%,
+    rgba(28, 15, 54, 0.78) 100%
   );
   border: 1px solid var(--border-specular);
   border-radius: var(--radius-xl);
