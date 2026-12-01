@@ -1653,10 +1653,6 @@
   gap: 0.75rem;
 }
 
-#cv-modal .modal-header {
-  justify-content: flex-end;
-}
-
 .modal-meta {
   display: inline-flex;
   align-items: center;
@@ -1678,6 +1674,7 @@
   color: var(--ink-secondary);
 }
 
+.modal-header-actions,
 .modal-header-right {
   display: flex;
   align-items: center;
